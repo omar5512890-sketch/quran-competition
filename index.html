@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل مسابقة القرآن الكريم</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #070d1d 0%, #0f1c38 55%, #16284d 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 490px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: #eab308;
+      color: #090d16;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      color: #ffffff;
+    }
+    p.sub {
+      margin: 0 0 16px;
+      color: #cbd5e1;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .countdown {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #fde68a;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    input, select {
+      background: #091122;
+      color: #f8fafc;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #eab308;
+    }
+    button {
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+    button:hover:not(:disabled) {
+      opacity: 0.94;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .closed-box {
+      display: none;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .closed-box strong {
+      display: block;
+      font-size: 17px;
+      color: #fca5a5;
+    }
+    .closed-box p {
+      margin: 8px 0 0;
+      color: #fecaca;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .msg {
+      font-size: 14px;
+      min-height: 20px;
+      line-height: 1.5;
+    }
+    .msg.success { color: #86efac; }
+    .msg.error { color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge" id="deadlineBadge">آخر موعد للتسجيل: 20 شعبان (28 يناير 2027)</span>
+    <h1>مسابقة القرآن الكريم</h1>
+    <p class="sub">سجّل بياناتك للمشاركة في المسابقة قبل نهاية يوم 20 شعبان.</p>
+
+    <div class="countdown" id="countdownBox">جارٍ حساب الوقت المتبقي...</div>
+
+    <div id="closedBox" class="closed-box">
+      <strong>انتهى موعد التسجيل</strong>
+      <p>نعتذر، تم إغلاق باب التسجيل بعد يوم 20 شعبان (28 يناير 2027 الساعة 11:59 مساءً).</p>
+    </div>
+
+    <form id="regForm">
+      <label for="fullName">الاسم الثلاثي</label>
+      <input id="fullName" name="fullName" type="text" required placeholder="اكتب الاسم كاملاً" />
+
+      <label for="phone">رقم الهاتف / واتساب</label>
+      <input id="phone" name="phone" type="tel" required placeholder="01xxxxxxxxx" />
+
+      <label for="branch">فرع المسابقة</label>
+      <select id="branch" name="branch" required>
+        <option value="">اختر الفرع</option>
+        <option value="حفظ 5 أجزاء">حفظ 5 أجزاء</option>
+        <option value="حفظ 10 أجزاء">حفظ 10 أجزاء</option>
+        <option value="حفظ 20 جزءاً">حفظ 20 جزءاً</option>
+        <option value="القرآن كاملاً">القرآن كاملاً</option>
+      </select>
+
+      <button type="submit" id="submitBtn">تأكيد التسجيل</button>
+      <div class="msg" id="statusMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTtFGmvaSh2AeE_Wnb9DtyThKd11cVRgEvJsyq7ffL-so8gbXagz9DZKEbkA00eUjs/exec";
+    const DEADLINE = new Date("2027-01-28T23:59:59").getTime();
+
+    const regForm = document.getElementById("regForm");
+    const closedBox = document.getElementById("closedBox");
+    const countdownBox = document.getElementById("countdownBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function updateTimer() {
+      const now = Date.now();
+      const diff = DEADLINE - now;
+
+      if (diff <= 0) {
+        regForm.style.display = "none";
+        countdownBox.style.display = "none";
+        closedBox.style.display = "block";
+        return false;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      countdownBox.textContent =
+        `المتبقي على إغلاق التسجيل: ${days} يوم و ${hours} ساعة و ${minutes} دقيقة و ${seconds} ثانية`;
+      return true;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    regForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      if (!updateTimer()) {
+        return;
+      }
+
+      const payload = {
+        fullName: document.getElementById("fullName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        branch: document.getElementById("branch").value
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جارٍ إرسال التسجيل...";
+      statusMsg.className = "msg";
+      statusMsg.textContent = "";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        statusMsg.className = "msg success";
+        statusMsg.textContent = "تم تسجيل بياناتك بنجاح وإرسالها إلى كشف المسابقة.";
+        regForm.reset();
+      } catch (err) {
+        statusMsg.className = "msg error";
+        statusMsg.textContent = "تعذر إرسال البيانات الآن، حاول مرة أخرى بعد قليل.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "تأكيد التسجيل";
+      }
+    });
+  </script>
+</body>
+</html>
