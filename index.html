@@ -3,139 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مسابقة القرآن الكريم بصهرجت الكبرى</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>مسابقة القرآن الكريم الرمضانية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #051411;
-      --bg-mid: #0a2621;
-      --card-bg: rgba(9, 36, 31, 0.94);
-      --input-bg: rgba(5, 22, 19, 0.88);
-      --gold: #e5b85c;
-      --gold-light: #fae09e;
-      --emerald: #10b981;
-      --emerald-hover: #059669;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-gold: rgba(229, 184, 92, 0.35);
+      --bg-dark: #071b18;
+      --bg-emerald: #0d2f29;
+      --card-bg: rgba(12, 42, 37, 0.92);
+      --gold: #e6be6a;
+      --gold-bright: #f6dc9c;
+      --text-main: #f7f4eb;
+      --text-muted: #c5d3cd;
+      --border-gold: rgba(230, 190, 106, 0.35);
+      --success: #22c55e;
+      --error: #ef4444;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', sans-serif;
     }
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(229, 184, 92, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at top, #113d35 0%, var(--bg-mid) 50%, var(--bg-dark) 100%);
+      font-family: 'Cairo', sans-serif;
       color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(230, 190, 106, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.12), transparent 40%),
+        linear-gradient(160deg, var(--bg-dark), var(--bg-emerald));
+      padding: 24px 16px 40px;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 22px 14px;
+      align-items: flex-start;
     }
 
-    .card {
+    .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 540px;
       background: var(--card-bg);
-      border: 1.5px solid var(--border-gold);
-      border-radius: 26px;
-      padding: 24px 20px;
-      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
     }
 
-    .top-decor {
-      display: flex;
+    .container::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
+    }
+
+    .crescent-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .crescent-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .lantern-img {
-      width: 66px;
-      height: 78px;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 14px rgba(229, 184, 92, 0.25));
-    }
-
-    .badge {
-      background: rgba(229, 184, 92, 0.12);
-      border: 1px solid rgba(229, 184, 92, 0.35);
-      color: var(--gold-light);
+      gap: 8px;
+      background: rgba(230, 190, 106, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
 
-    .logo-emblem {
-      text-align: center;
-      padding: 14px 12px 16px;
-      margin-bottom: 16px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(229, 184, 92, 0.16) 0%, rgba(5, 22, 19, 0.6) 100%);
-      border: 1px solid rgba(229, 184, 92, 0.38);
+    h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      color: var(--gold-bright);
+      line-height: 1.3;
+      margin-bottom: 6px;
     }
 
-    .quran-logo-img {
-      width: 84px;
-      height: 64px;
-      object-fit: contain;
-      margin: 0 auto 6px;
-      display: block;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-    }
-
-    .logo-crown {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 2px;
-    }
-
-    .logo-title {
-      font-family: 'Amiri', 'Cairo', serif;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.35;
-      background: linear-gradient(135deg, #fff0c2 0%, #e5b85c 55%, #f7dc98 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .logo-sub {
-      margin-top: 3px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #6ee7b7;
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
     }
 
     .countdown-box {
-      background: rgba(5, 20, 17, 0.85);
-      border: 1px solid rgba(229, 184, 92, 0.3);
-      border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 16px;
+      background: rgba(7, 27, 24, 0.72);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 24px;
       text-align: center;
     }
 
-    .countdown-header {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--gold-light);
+    .countdown-label {
+      font-size: 0.88rem;
+      color: var(--gold);
       margin-bottom: 10px;
+      font-weight: 600;
     }
 
     .countdown-grid {
@@ -145,378 +116,220 @@
     }
 
     .time-unit {
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(229, 184, 92, 0.22);
+      background: rgba(230, 190, 106, 0.08);
+      border: 1px solid rgba(230, 190, 106, 0.22);
       border-radius: 12px;
       padding: 8px 4px;
     }
 
     .time-num {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold-light);
-      line-height: 1.2;
-    }
-
-    .time-label {
-      font-size: 11px;
+      display: block;
+      font-size: 1.25rem;
       font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .time-text {
+      font-size: 0.75rem;
       color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .meta-box {
-      background: rgba(5, 22, 19, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 11px 14px;
-      margin-bottom: 18px;
-      font-size: 13.5px;
-      line-height: 1.8;
-    }
-
-    .meta-box strong {
-      color: var(--gold);
     }
 
     .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1.45fr;
-      gap: 12px;
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
-      font-size: 14px;
-      font-weight: 700;
       margin-bottom: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold-bright);
     }
 
-    input,
-    select {
+    input, select {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--input-bg);
+      border: 1px solid rgba(230, 190, 106, 0.28);
+      background: rgba(7, 27, 24, 0.85);
       color: var(--text-main);
-      font-size: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    input::placeholder {
-      color: var(--text-muted);
+    input:focus, select:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 3px rgba(230, 190, 106, 0.18);
     }
 
-    input:focus,
-    select:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(229, 184, 92, 0.16);
-    }
-
-    select option {
-      background: #08201c;
-      color: var(--text-main);
-    }
-
-    button[type="submit"] {
+    .submit-btn {
       width: 100%;
-      margin-top: 6px;
-      padding: 14px 18px;
+      margin-top: 8px;
+      padding: 13px 18px;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--emerald), var(--emerald-hover));
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #08201c;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s, opacity 0.2s;
     }
 
-    button[type="submit"]:hover:not(:disabled) {
-      background: linear-gradient(135deg, #13cf90, var(--emerald));
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
     }
 
-    button[type="submit"]:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    button[type="submit"]:disabled {
-      opacity: 0.6;
+    .submit-btn:disabled {
+      opacity: 0.65;
       cursor: not-allowed;
     }
 
-    .success-banner {
-      display: none;
-      margin-top: 16px;
-      padding: 18px 16px;
-      border-radius: 18px;
-      text-align: center;
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.12));
-      border: 1.5px solid rgba(52, 211, 153, 0.65);
-      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.18);
-    }
-
-    .success-banner.show {
-      display: block;
-    }
-
-    .success-icon {
-      font-size: 34px;
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-
-    .success-title {
-      font-size: 21px;
-      font-weight: 800;
-      color: #a7f3d0;
-      margin-bottom: 4px;
-    }
-
-    .success-sub {
-      font-size: 13px;
-      color: #d1fae5;
-    }
-
-    .alert-box {
-      display: none;
+    .status-msg {
       margin-top: 14px;
       padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 700;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
       text-align: center;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(248, 113, 113, 0.5);
-      color: #fecaca;
+      font-weight: 600;
     }
 
-    .alert-box.show {
+    .status-msg.success {
       display: block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
     }
 
-    .cannon-strip {
-      margin-top: 18px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      background: rgba(5, 20, 17, 0.72);
-      border: 1px solid rgba(229, 184, 92, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .status-msg.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
     }
 
-    .cannon-img {
-      width: 82px;
-      height: 60px;
-      object-fit: contain;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
-    }
-
-    .footer-dua {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-light);
+    .footer-note {
+      margin-top: 22px;
       text-align: center;
-      flex: 1;
-    }
-
-    @media (max-width: 420px) {
-      .logo-title {
-        font-size: 23px;
-      }
-
-      .form-row {
-        grid-template-columns: 1fr 1.3fr;
-        gap: 10px;
-      }
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(230, 190, 106, 0.18);
+      padding-top: 14px;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="top-decor">
-      <img src="assets/lantern-crescent.png" alt="فانوس رمضان" class="lantern-img" />
-      <div class="badge">🌙 أهلاً بشهر القرآن</div>
-      <img src="assets/lantern-crescent.png" alt="فانوس رمضان" class="lantern-img" />
-    </div>
-
-    <header class="logo-emblem">
-      <img src="assets/quran-stand.png" alt="مصحف شريف" class="quran-logo-img" />
-      <div class="logo-crown">✦ بسم الله الرحمن الرحيم ✦</div>
-      <div class="logo-title">مسابقة القرآن الكريم</div>
-      <div class="logo-sub">بصهرجت الكبرى</div>
+  <main class="container">
+    <header class="crescent-header">
+      <div class="crescent-badge">✦ نفحات رمضانية مباركة ✦</div>
+      <h1>مسابقة القرآن الكريم</h1>
+      <p class="subtitle">سجّل بياناتك للمشاركة في فروع المسابقة بكل يسر</p>
     </header>
 
-    <section class="countdown-box" aria-label="العد التنازلي لنهاية التسجيل">
-      <div class="countdown-header">⏳ العد التنازلي لنهاية التسجيل: يوم ٢٠ شعبان</div>
+    <section class="countdown-box" aria-label="العد التنازلي">
+      <div class="countdown-label">الوقت المتبقي على موعد المسابقة</div>
       <div class="countdown-grid">
         <div class="time-unit">
-          <div class="time-num" id="days">00</div>
-          <div class="time-label">يوم</div>
+          <span class="time-num" id="days">50</span>
+          <span class="time-text">يوم</span>
         </div>
         <div class="time-unit">
-          <div class="time-num" id="hours">00</div>
-          <div class="time-label">ساعة</div>
+          <span class="time-num" id="hours">00</span>
+          <span class="time-text">ساعة</span>
         </div>
         <div class="time-unit">
-          <div class="time-num" id="minutes">00</div>
-          <div class="time-label">دقيقة</div>
+          <span class="time-num" id="minutes">00</span>
+          <span class="time-text">دقيقة</span>
         </div>
         <div class="time-unit">
-          <div class="time-num" id="seconds">00</div>
-          <div class="time-label">ثانية</div>
+          <span class="time-num" id="seconds">00</span>
+          <span class="time-text">ثانية</span>
         </div>
       </div>
     </section>
 
-    <div class="meta-box">
-      <div><strong>تحت إشراف:</strong> الأستاذ / عمر حسن</div>
-      <div><strong>رعاية:</strong> محمد عبد الستار</div>
-    </div>
-
-    <form id="registrationForm">
+    <form id="competitionForm">
       <div class="form-group">
-        <label for="name">الاسم الثلاثي</label>
-        <input type="text" id="name" name="name" placeholder="اكتب الاسم الثلاثي كاملاً" required />
+        <label for="name">الاسم ثلاثي / كامل</label>
+        <input type="text" id="name" name="name" required placeholder="اكتب الاسم هنا" />
       </div>
 
-      <div class="form-group form-row">
-        <div>
-          <label for="age">السن</label>
-          <input type="number" id="age" name="age" min="4" max="99" placeholder="مثال: 14" required />
-        </div>
-
-        <div>
-          <label for="phone">رقم الهاتف / واتساب</label>
-          <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" required />
-        </div>
+      <div class="form-group">
+        <label for="age">السن</label>
+        <input type="number" id="age" name="age" min="4" max="90" required placeholder="مثال: 14" />
       </div>
 
       <div class="form-group">
         <label for="branch">فرع المسابقة</label>
         <select id="branch" name="branch" required>
-          <option value="" selected disabled>اختر الفرع</option>
+          <option value="" selected disabled>اختر فرع المسابقة</option>
           <option value="القرآن كاملاً">القرآن كاملاً</option>
-          <option value="20 جزءاً">20 جزءاً</option>
-          <option value="15 جزءاً">15 جزءاً</option>
-          <option value="10 أجزاء">10 أجزاء</option>
+          <option value="نصف القرآن">نصف القرآن</option>
+          <option value="ربع القرآن">ربع القرآن</option>
           <option value="5 أجزاء">5 أجزاء</option>
           <option value="3 أجزاء">3 أجزاء</option>
           <option value="جزء عم">جزء عم</option>
         </select>
       </div>
 
-      <button type="submit" id="submitBtn">تأكيد التسجيل</button>
-
-      <div id="successBanner" class="success-banner" role="status" aria-live="polite">
-        <div class="success-icon">🎉✅</div>
-        <div class="success-title">تم التسجيل بنجاح</div>
-        <div class="success-sub">تم استلام بياناتك بنجاح، بارك الله فيك ونفع بك</div>
+      <div class="form-group">
+        <label for="phone">رقم الهاتف</label>
+        <input type="tel" id="phone" name="phone" required placeholder="01xxxxxxxxx" />
       </div>
 
-      <div id="alertBox" class="alert-box" role="alert" aria-live="polite"></div>
+      <button type="submit" class="submit-btn" id="submitBtn">تأكيد التسجيل</button>
+      <div id="statusMsg" class="status-msg"></div>
     </form>
 
-    <div class="cannon-strip">
-      <img src="assets/ramadan-cannon.png" alt="مدفع رمضان" class="cannon-img" />
-      <div class="footer-dua">✨ تقبّل الله منا ومنكم صالح الأعمال ✨</div>
-    </div>
+    <footer class="footer-note">
+      تقبل الله منا ومنكم صالح الأعمال وجعلنا من أهل القرآن
+    </footer>
   </main>
 
   <script>
-    const SCRIPT_URL = "[https://script.google.com/macros/s/AKfycbw8rAtWT_nFHScshvXVviDHmZ7AueV-IyBBGWXbiCrkYfjm59JZt2Gwn5sj70UF5KbG/exec](https://script.google.com/macros/s/AKfycbw8rAtWT_nFHScshvXVviDHmZ7AueV-IyBBGWXbiCrkYfjm59JZt2Gwn5sj70UF5KbG/exec)";
-    
-    // غيّر التاريخ ده ليوم 20 شعبان بالميلادي (مثال: "2027-02-27T23:59:59")
-    const DEADLINE_DATE = new Date("2027-02-27T23:59:59").getTime();
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxs1XpUChshxTu_MVsl0N14cf0o7TV7O5jRy1IcmhRJcuvnsXa-84J1aHtw82H_7po/exec";
 
-    const daysEl = document.getElementById("days");
-    const hoursEl = document.getElementById("hours");
-    const minutesEl = document.getElementById("minutes");
-    const secondsEl = document.getElementById("seconds");
-    const submitBtn = document.getElementById("submitBtn");
-    const form = document.getElementById("registrationForm");
-    const successBanner = document.getElementById("successBanner");
-    const alertBox = document.getElementById("alertBox");
-
-    function pad(n) {
-      return String(Math.max(0, n)).padStart(2, "0");
-    }
+    // ضبط العد التنازلي ليبدأ من 50 يوماً من لحظة تحميل الصفحة
+    const TARGET_TIMESTAMP = Date.now() + 50 * 24 * 60 * 60 * 1000;
 
     function updateCountdown() {
-      const now = Date.now();
-      const diff = DEADLINE_DATE - now;
+      const diff = Math.max(0, TARGET_TIMESTAMP - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
 
-      if (diff <= 0) {
-        daysEl.textContent = "00";
-        hoursEl.textContent = "00";
-        minutesEl.textContent = "00";
-        secondsEl.textContent = "00";
-        submitBtn.disabled = true;
-        submitBtn.textContent = "انتهى موعد التسجيل (٢٠ شعبان)";
-        return;
-      }
-
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      daysEl.textContent = pad(d);
-      hoursEl.textContent = pad(h);
-      minutesEl.textContent = pad(m);
-      secondsEl.textContent = pad(s);
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
     }
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    function normalizeName(str) {
-      return String(str || "")
-        .trim()
-        .replace(/\s+/g, " ")
-        .replace(/[أإآا]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
-        .toLowerCase();
-    }
-
-    function hideMessages() {
-      successBanner.classList.remove("show");
-      alertBox.classList.remove("show");
-      alertBox.textContent = "";
-    }
+    const form = document.getElementById("competitionForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      hideMessages();
-
-      const rawName = document.getElementById("name").value.trim();
-      const normName = normalizeName(rawName);
-      const registeredNames = JSON.parse(localStorage.getItem("quran_reg_names") || "[]");
-
-      if (registeredNames.includes(normName)) {
-        alertBox.textContent = "هذا الاسم مسجل بالفعل ولا يمكن تسجيله مرة أخرى";
-        alertBox.classList.add("show");
-        return;
-      }
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
 
       const payload = {
-        name: rawName,
+        name: document.getElementById("name").value.trim(),
         age: document.getElementById("age").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        branch: document.getElementById("branch").value
+        branch: document.getElementById("branch").value,
+        phone: document.getElementById("phone").value.trim()
       };
 
       submitBtn.disabled = true;
+      submitBtn.textContent = "جاري إرسال البيانات...";
 
       try {
         await fetch(SCRIPT_URL, {
@@ -526,22 +339,17 @@
           body: JSON.stringify(payload)
         });
 
-        registeredNames.push(normName);
-        localStorage.setItem("quran_reg_names", JSON.stringify(registeredNames));
-
+        statusMsg.className = "status-msg success";
+        statusMsg.textContent = "تم تسجيل بياناتك بنجاح، بارك الله فيك.";
         form.reset();
-        successBanner.classList.add("show");
       } catch (err) {
-        console.error(err);
-        alertBox.textContent = "حدث خطأ أثناء إرسال البيانات، حاول مرة أخرى";
-        alertBox.classList.add("show");
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "تعذر الإرسال حالياً، يرجى المحاولة مرة أخرى.";
       } finally {
-        if (DEADLINE_DATE > Date.now()) {
-          submitBtn.disabled = false;
-        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = "تأكيد التسجيل";
       }
     });
   </script>
 </body>
-        </html>
-        
+</html>
