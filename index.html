@@ -4,351 +4,312 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مسابقة القرآن الكريم بصهرجت الكبرى</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #071918;
-      --bg-mid: #0d2b28;
-      --card-bg: rgba(13, 43, 40, 0.9);
+      --bg-dark: #061815;
+      --bg-mid: #0c2b26;
+      --card-bg: rgba(11, 42, 37, 0.92);
+      --input-bg: rgba(6, 26, 22, 0.85);
       --gold: #e5b85c;
-      --gold-light: #f7dc9c;
+      --gold-light: #f6d58e;
       --emerald: #10b981;
-      --emerald-dark: #059669;
+      --emerald-hover: #059669;
       --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-      --border-gold: rgba(229, 184, 92, 0.35);
+      --text-muted: #94a3b8;
+      --border-color: rgba(229, 184, 92, 0.25);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: 'Cairo', sans-serif;
     }
 
     body {
-      font-family: 'Cairo', sans-serif;
       min-height: 100vh;
+      background: radial-gradient(circle at top, #12423a 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
       color: var(--text-main);
-      background:
-        radial-gradient(circle at 15% 10%, rgba(229, 184, 92, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.18), transparent 45%),
-        linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-mid) 55%, #061413 100%);
       display: flex;
-      justify-content: center;
       align-items: center;
-      padding: 24px 14px;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(rgba(229, 184, 92, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 490px;
-      position: relative;
-      z-index: 1;
+      justify-content: center;
+      padding: 20px 14px;
     }
 
     .card {
+      width: 100%;
+      max-width: 460px;
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 28px 22px 26px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
     }
 
-    .ramadan-banner {
+    .header-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .lantern {
-      width: 44px;
-      height: 62px;
-      animation: swing 3.5s ease-in-out infinite;
-      transform-origin: top center;
+      width: 42px;
+      height: 54px;
       flex-shrink: 0;
     }
 
-    .lantern:last-child {
-      animation-delay: -1.7s;
-    }
-
-    @keyframes swing {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
-    }
-
-    .crescent-badge {
+    .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(229, 184, 92, 0.14);
-      border: 1px solid var(--border-gold);
+      background: rgba(229, 184, 92, 0.12);
+      border: 1px solid rgba(229, 184, 92, 0.35);
       color: var(--gold-light);
-      padding: 5px 14px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 13px;
       font-weight: 700;
     }
 
-    .header-box {
+    h1 {
       text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .competition-title {
-      font-family: 'Amiri', serif;
-      font-size: 2rem;
-      line-height: 1.3;
+      font-size: 25px;
+      font-weight: 800;
       color: var(--gold-light);
-      margin-top: 10px;
-      text-shadow: 0 2px 14px rgba(229, 184, 92, 0.25);
-    }
-
-    .credits-box {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(6, 20, 19, 0.65);
-      border: 1px solid rgba(229, 184, 92, 0.22);
-      display: grid;
-      gap: 6px;
-      font-size: 0.9rem;
-    }
-
-    .credit-item {
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .credit-item strong {
-      color: var(--gold-light);
-      font-weight: 700;
-    }
-
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
-      margin: 18px 0 20px;
-    }
-
-    .form-group {
+      line-height: 1.45;
       margin-bottom: 16px;
     }
 
-    .row-two {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    .meta-box {
+      background: rgba(5, 22, 19, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.8;
     }
 
-    @media (max-width: 420px) {
-      .row-two {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
+    .meta-box strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 12px;
     }
 
     label {
       display: block;
+      font-size: 14px;
       font-weight: 700;
-      font-size: 0.92rem;
-      margin-bottom: 7px;
-      color: var(--gold-light);
+      margin-bottom: 6px;
+      color: var(--text-main);
     }
 
-    input, select {
+    input,
+    select {
       width: 100%;
-      padding: 13px 15px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(6, 20, 19, 0.85);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--input-bg);
       color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.96rem;
+      font-size: 14px;
+      outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input::placeholder {
-      color: #64748b;
+      color: var(--text-muted);
     }
 
-    input:focus, select:focus {
-      outline: none;
+    input:focus,
+    select:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(229, 184, 92, 0.18);
+      box-shadow: 0 0 0 3px rgba(229, 184, 92, 0.16);
     }
 
-    .btn-submit {
+    select option {
+      background: #08201c;
+      color: var(--text-main);
+    }
+
+    button[type="submit"] {
       width: 100%;
-      padding: 14px;
+      margin-top: 8px;
+      padding: 13px 18px;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
-      color: #fff;
-      font-family: 'Cairo', sans-serif;
-      font-size: 1.05rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-hover));
+      color: #ffffff;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
-      margin-top: 8px;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
       transition: transform 0.15s, opacity 0.2s;
     }
 
-    .btn-submit:hover {
-      transform: translateY(-1px);
+    button[type="submit"]:hover {
+      background: linear-gradient(135deg, #12c98c, var(--emerald));
     }
 
-    .btn-submit:disabled {
+    button[type="submit"]:active {
+      transform: scale(0.99);
+    }
+
+    button[type="submit"]:disabled {
       opacity: 0.65;
       cursor: not-allowed;
-      transform: none;
     }
 
-    .message {
-      margin-top: 16px;
-      padding: 12px 14px;
+    .status-msg {
+      margin-top: 14px;
+      padding: 11px 14px;
       border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      display: none;
+      font-size: 14px;
+      font-weight: 700;
       text-align: center;
+      display: none;
     }
 
-    .message.success {
+    .status-msg.success {
       display: block;
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
+      color: #6ee7b7;
     }
 
-    .message.error {
+    .status-msg.error {
       display: block;
       background: rgba(239, 68, 68, 0.16);
       border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
+      color: #fca5a5;
     }
 
-    .footer-note {
-      text-align: center;
+    .footer-dua {
       margin-top: 18px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 21px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr 1.3fr;
+        gap: 10px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <div class="ramadan-banner">
-        <svg class="lantern" viewBox="0 0 60 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="30" cy="6" r="3.5" stroke="#e5b85c" stroke-width="2"/>
-          <line x1="30" y1="9.5" x2="30" y2="16" stroke="#e5b85c" stroke-width="2"/>
-          <polygon points="18,16 42,16 36,24 24,24" fill="#e5b85c"/>
-          <path d="M20 24 H40 L46 42 L38 68 H22 L14 42 Z" fill="#133d39" stroke="#e5b85c" stroke-width="2.2"/>
-          <circle cx="30" cy="45" r="7" fill="#f7dc9c" opacity="0.85"/>
-          <polygon points="21,68 39,68 34,76 26,76" fill="#e5b85c"/>
-        </svg>
+  <main class="card">
+    <div class="header-top">
+      <svg class="lantern" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="8" r="4" stroke="#e5b85c" stroke-width="2.5"/>
+        <path d="M22 18H42L38 12H26L22 18Z" fill="#e5b85c"/>
+        <rect x="20" y="18" width="24" height="44" rx="10" fill="#0d3830" stroke="#e5b85c" stroke-width="2.5"/>
+        <circle cx="32" cy="40" r="7" fill="#f6d58e" fill-opacity="0.85"/>
+        <path d="M22 62H42L46 70H18L22 62Z" fill="#e5b85c"/>
+      </svg>
 
-        <div class="crescent-badge">
-          <span>🌙</span>
-          <span>أهلاً بشهر القرآن</span>
-        </div>
+      <div class="badge">🌙 أهلاً بشهر القرآن</div>
 
-        <svg class="lantern" viewBox="0 0 60 86" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="30" cy="6" r="3.5" stroke="#e5b85c" stroke-width="2"/>
-          <line x1="30" y1="9.5" x2="30" y2="16" stroke="#e5b85c" stroke-width="2"/>
-          <polygon points="18,16 42,16 36,24 24,24" fill="#e5b85c"/>
-          <path d="M20 24 H40 L46 42 L38 68 H22 L14 42 Z" fill="#133d39" stroke="#e5b85c" stroke-width="2.2"/>
-          <circle cx="30" cy="45" r="7" fill="#f7dc9c" opacity="0.85"/>
-          <polygon points="21,68 39,68 34,76 26,76" fill="#e5b85c"/>
-        </svg>
-      </div>
-
-      <div class="header-box">
-        <h1 class="competition-title">مسابقة القرآن الكريم بصهرجت الكبرى</h1>
-        <div class="credits-box">
-          <div class="credit-item"><strong>تحت إشراف:</strong> الأستاذ / عمر حسن</div>
-          <div class="credit-item"><strong>رعاية:</strong> محمد عبد الستار</div>
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <form id="registrationForm">
-        <div class="form-group">
-          <label for="name">الاسم الثلاثي</label>
-          <input type="text" id="name" name="name" placeholder="اكتب الاسم الثلاثي كاملاً" required />
-        </div>
-
-        <div class="row-two">
-          <div class="form-group">
-            <label for="phone">رقم الهاتف / واتساب</label>
-            <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" required />
-          </div>
-
-          <div class="form-group">
-            <label for="age">السن</label>
-            <input type="number" id="age" name="age" min="4" max="100" placeholder="مثال: 14" required />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="branch">فرع المسابقة</label>
-          <select id="branch" name="branch" required>
-            <option value="" disabled selected>اختر الفرع</option>
-            <option value="القرآن كاملاً">القرآن كاملاً</option>
-            <option value="حفظ 20 جزءًا">حفظ 20 جزءًا</option>
-            <option value="حفظ 10 أجزاء">حفظ 10 أجزاء</option>
-            <option value="حفظ 5 أجزاء">حفظ 5 أجزاء</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn-submit" id="submitBtn">تأكيد التسجيل</button>
-        <div class="message" id="statusMessage"></div>
-      </form>
-
-      <div class="footer-note">✨ تقبّل الله منا ومنكم صالح الأعمال ✨</div>
+      <svg class="lantern" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="8" r="4" stroke="#e5b85c" stroke-width="2.5"/>
+        <path d="M22 18H42L38 12H26L22 18Z" fill="#e5b85c"/>
+        <rect x="20" y="18" width="24" height="44" rx="10" fill="#0d3830" stroke="#e5b85c" stroke-width="2.5"/>
+        <circle cx="32" cy="40" r="7" fill="#f6d58e" fill-opacity="0.85"/>
+        <path d="M22 62H42L46 70H18L22 62Z" fill="#e5b85c"/>
+      </svg>
     </div>
-  </div>
+
+    <h1>مسابقة القرآن الكريم بصهرجت الكبرى</h1>
+
+    <div class="meta-box">
+      <div><strong>تحت إشراف:</strong> الأستاذ / عمر حسن</div>
+      <div><strong>رعاية:</strong> محمد عبد الستار</div>
+    </div>
+
+    <form id="registrationForm">
+      <div class="form-group">
+        <label for="name">الاسم الثلاثي</label>
+        <input type="text" id="name" name="name" placeholder="اكتب الاسم الثلاثي كاملاً" required />
+      </div>
+
+      <div class="form-group form-row">
+        <div>
+          <label for="age">السن</label>
+          <input type="number" id="age" name="age" min="4" max="99" placeholder="مثال: 14" required />
+        </div>
+
+        <div>
+          <label for="phone">رقم الهاتف / واتساب</label>
+          <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="branch">فرع المسابقة</label>
+        <select id="branch" name="branch" required>
+          <option value="" selected disabled>اختر الفرع</option>
+          <option value="القرآن كاملاً">القرآن كاملاً</option>
+          <option value="20 جزءاً">20 جزءاً</option>
+          <option value="15 جزءاً">15 جزءاً</option>
+          <option value="10 أجزاء">10 أجزاء</option>
+          <option value="5 أجزاء">5 أجزاء</option>
+          <option value="3 أجزاء">3 أجزاء</option>
+          <option value="جزء عم">جزء عم</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submitBtn">تأكيد التسجيل</button>
+      <div id="statusMsg" class="status-msg" role="alert" aria-live="polite"></div>
+    </form>
+
+    <div class="footer-dua">✨ تقبّل الله منا ومنكم صالح الأعمال ✨</div>
+  </main>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgHoFCOS-wSnv9SChKAIUhdFLrVcwTh0kbTaZebhB3qCsHhKnyRpGxkdr6eztVR_txog/exec";
-
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbypMEzwFArHHu1JDJJ1wRpXZQlqxY6pGFI5kzt1TI7zMisG45D1RHpcS0tT3Wn9EmHPnA/exec";
     const form = document.getElementById("registrationForm");
     const submitBtn = document.getElementById("submitBtn");
-    const statusMsg = document.getElementById("statusMessage");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function showStatus(text, type) {
+      statusMsg.textContent = text;
+      statusMsg.className = `status-msg ${type}`;
+    }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const payload = {
         name: document.getElementById("name").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
         age: document.getElementById("age").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
         branch: document.getElementById("branch").value
       };
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "جاري إرسال التسجيل...";
-      statusMsg.className = "message";
-      statusMsg.style.display = "none";
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
 
       try {
         await fetch(SCRIPT_URL, {
@@ -358,17 +319,16 @@
           body: JSON.stringify(payload)
         });
 
-        statusMsg.textContent = "تم تسجيل بياناتك بنجاح، بارك الله فيك!";
-        statusMsg.className = "message success";
         form.reset();
+        showStatus("تم التسجيل بنجاح", "success");
       } catch (err) {
-        statusMsg.textContent = "حدث خطأ أثناء الإرسال، حاول مرة أخرى.";
-        statusMsg.className = "message error";
+        console.error(err);
+        showStatus("حدث خطأ أثناء إرسال البيانات، حاول مرة أخرى", "error");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "تأكيد التسجيل";
       }
     });
   </script>
 </body>
-</html>
+  </html>
+  
