@@ -8,33 +8,34 @@
   <style>
     :root {
       --bg: #07111e;
-      --card: #0d1c30;
-      --card-2: #122640;
+      --surface: rgba(13, 27, 46, 0.86);
+      --surface-2: rgba(19, 39, 66, 0.92);
       --gold: #eab84c;
-      --gold-light: #ffe69e;
-      --emerald: #26b484;
-      --text: #f8f5ec;
+      --gold-bright: #ffe49c;
+      --emerald: #28b485;
+      --text: #f9f5eb;
       --muted: #b7c6d9;
-      --danger: #ff9d90;
-      --line: rgba(234, 184, 76, 0.28);
+      --danger: #ff9b8e;
+      --border: rgba(234, 184, 76, 0.28);
+      --glow: 0 0 26px rgba(234, 184, 76, 0.22);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Tahoma, Arial, sans-serif;
       color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(234, 184, 76, 0.14), transparent 45%),
-        linear-gradient(175deg, #060d18 0%, #0b192d 55%, #071220 100%);
+        radial-gradient(ellipse at 50% -8%, rgba(234, 184, 76, 0.14), transparent 45%),
+        radial-gradient(circle at 12% 22%, rgba(40, 180, 133, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(216, 139, 40, 0.12), transparent 38%),
+        linear-gradient(170deg, #060d18 0%, #0b192d 52%, #071220 100%);
       overflow-x: hidden;
     }
 
-    #skyBg {
+    canvas#bgSkyCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -43,364 +44,339 @@
       pointer-events: none;
     }
 
-    .container {
+    .page-wrap {
       position: relative;
       z-index: 1;
-      width: min(980px, 92%);
+      width: min(1020px, 92%);
       margin: 0 auto;
       padding: 24px 0 48px;
     }
 
-    .hero {
+    .hero-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(16, 33, 56, 0.92), rgba(9, 19, 34, 0.96));
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 24px 20px;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(16, 33, 56, 0.90) 0%, rgba(9, 19, 34, 0.95) 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), var(--glow);
+      padding: 24px 20px 26px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
     }
 
-    .ramadan-badge {
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 20px;
+      border: 1px dashed rgba(234, 184, 76, 0.22);
+      pointer-events: none;
+    }
+
+    .ramadan-orbit-badge {
       position: absolute;
       top: 16px;
-      left: 16px;
-      width: 112px;
-      height: 112px;
+      left: 18px;
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 230, 158, 0.55);
-      background: radial-gradient(circle at 50% 25%, rgba(255, 230, 158, 0.22), rgba(14, 52, 45, 0.92) 70%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 8px;
-      box-shadow: 0 0 20px rgba(234, 184, 76, 0.2);
+      text-align: center;
+      padding: 10px;
+      background: radial-gradient(circle at 50% 25%, rgba(255, 228, 156, 0.24), rgba(16, 56, 48, 0.90) 62%, rgba(8, 20, 36, 0.96) 100%);
+      border: 1.5px solid rgba(255, 228, 156, 0.55);
+      box-shadow: 0 0 24px rgba(234, 184, 76, 0.24), inset 0 0 14px rgba(255, 228, 156, 0.14);
+      z-index: 2;
+      animation: orbitFloat 3.6s ease-in-out infinite;
     }
 
-    .ramadan-badge span:first-child {
-      font-size: 0.68rem;
-      color: #d6f7ea;
+    @keyframes orbitFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
 
-    .ramadan-badge strong {
-      font-size: 1.35rem;
-      color: var(--gold-light);
-      margin: 2px 0;
-    }
+    .ramadan-orbit-crescent { font-size: .82rem; color: var(--gold-bright); }
+    .ramadan-orbit-caption { font-size: .66rem; color: #d9f7ea; }
+    .ramadan-orbit-days { font-size: 1.38rem; font-weight: bold; color: #ffe9a8; margin: 2px 0; }
+    .ramadan-orbit-unit { font-size: .7rem; color: var(--gold-bright); font-weight: bold; }
 
-    .ramadan-badge span:last-child {
-      font-size: 0.72rem;
-      color: var(--gold);
-      font-weight: bold;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 6px 16px;
+    .top-mushaf-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
       border-radius: 999px;
       background: rgba(234, 184, 76, 0.12);
-      border: 1px solid rgba(255, 230, 158, 0.35);
-      color: var(--gold-light);
-      font-size: 0.85rem;
-      font-weight: bold;
-      margin-bottom: 12px;
+      border: 1px solid rgba(255, 228, 156, 0.38);
+      margin-bottom: 14px;
     }
+
+    .mushaf-label { color: var(--gold-bright); font-size: .86rem; font-weight: bold; }
 
     h1 {
       margin: 0 0 10px;
-      font-size: clamp(1.5rem, 4vw, 2.35rem);
-      color: var(--gold-light);
+      color: var(--gold-bright);
+      font-size: clamp(1.55rem, 4.2vw, 2.45rem);
+      text-shadow: 0 3px 18px rgba(234, 184, 76, 0.25);
     }
 
     .ayah {
-      font-size: clamp(1.08rem, 2.4vw, 1.45rem);
+      font-family: Georgia, serif;
       color: #f8ebc8;
-      margin: 8px 0 16px;
-      line-height: 1.8;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      line-height: 1.9;
+      margin: 4px auto 14px;
     }
 
-    .meta-row {
+    .supervisors {
       display: flex;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
+      margin-top: 10px;
     }
 
-    .meta-pill {
+    .sup-chip {
       padding: 7px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(234, 184, 76, 0.22);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: .9rem;
     }
 
-    .stage-card {
+    .scene-box {
       margin-top: 20px;
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       background: #060e19;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.44);
     }
 
-    #cannonCanvas {
+    canvas#ramadanStage {
       display: block;
       width: 100%;
-      height: 300px;
+      height: 340px;
       cursor: pointer;
     }
 
-    .stage-bar {
+    .scene-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
       padding: 12px 16px;
-      background: #0b1729;
+      background: rgba(11, 23, 41, 0.94);
       border-top: 1px solid rgba(234, 184, 76, 0.2);
     }
 
-    .stage-bar span {
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
+    .scene-note { color: var(--muted); font-size: .85rem; }
 
-    .btn-gold {
+    .cannon-trigger {
       cursor: pointer;
-      border: 0;
+      border: 1px solid rgba(255, 228, 156, 0.55);
       border-radius: 12px;
-      padding: 10px 18px;
+      padding: 9px 18px;
+      color: #16202e;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       font: inherit;
       font-weight: bold;
-      color: #15202e;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      font-size: .92rem;
     }
 
-    .form-card {
-      margin-top: 20px;
-      border-radius: 24px;
-      border: 1px solid var(--line);
-      background: linear-gradient(160deg, var(--card-2), var(--card));
-      padding: clamp(20px, 4vw, 32px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    .reg-card {
+      margin-top: 22px;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.4);
+      padding: clamp(20px, 4vw, 34px);
     }
 
-    .countdown-title {
+    .timer-block {
       text-align: center;
-      color: var(--gold-light);
-      font-weight: bold;
-      margin-bottom: 12px;
-    }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 460px;
-      margin: 0 auto 10px;
-    }
-
-    .time-box {
-      background: rgba(5, 13, 24, 0.65);
-      border: 1px solid rgba(234, 184, 76, 0.28);
-      border-radius: 16px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .time-box strong {
-      display: block;
-      font-size: 1.45rem;
-      color: var(--gold-light);
-    }
-
-    .time-box small {
-      color: var(--muted);
-    }
-
-    .deadline-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
       border-bottom: 1px solid rgba(234, 184, 76, 0.16);
     }
 
-    form {
+    .timer-label { color: var(--gold-bright); font-weight: bold; font-size: 1.05rem; margin-bottom: 12px; }
+
+    .timer-grid {
       display: grid;
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(76px, 1fr));
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+    .timer-cell {
+      padding: 14px 8px;
+      border-radius: 18px;
+      background: rgba(5, 13, 24, 0.65);
+      border: 1px solid rgba(234, 184, 76, 0.28);
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .timer-cell strong { display: block; color: var(--gold-bright); font-size: 1.55rem; }
+    .timer-cell small { color: var(--muted); font-size: .86rem; }
+    .timer-sub { margin: 12px auto 0; max-width: 560px; color: var(--muted); font-size: .86rem; }
 
-    label {
-      font-size: 0.94rem;
-      font-weight: bold;
-      color: #f3ebd8;
-    }
-
-    label em {
-      color: var(--gold);
-      font-style: normal;
-    }
+    form { display: grid; gap: 18px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    label { color: #f3ebd8; font-weight: bold; font-size: .94rem; }
+    label em { color: var(--gold); font-style: normal; }
 
     input, select {
       width: 100%;
-      padding: 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(234, 184, 76, 0.3);
+      border-radius: 13px;
+      border: 1px solid rgba(234, 184, 76, 0.28);
       background: #07111e;
-      color: #fff;
+      color: #ffffff;
+      padding: 14px 13px;
       font: inherit;
       outline: none;
     }
 
-    input:focus, select:focus {
-      border-color: var(--gold-light);
-    }
-
-    .hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .err {
-      min-height: 16px;
-      font-size: 0.8rem;
-      color: var(--danger);
-    }
+    input:focus, select:focus { border-color: var(--gold-bright); }
+    select option { background: #0b192d; color: #ffffff; }
+    .helper { color: var(--muted); font-size: .78rem; }
+    .err-msg { color: var(--danger); min-height: 16px; font-size: .79rem; }
 
     .submit-btn {
       cursor: pointer;
       border: 0;
       border-radius: 14px;
-      padding: 14px;
-      font: inherit;
-      font-size: 1.05rem;
-      font-weight: bold;
+      padding: 15px;
       color: #15202e;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      font: inherit;
+      font-weight: bold;
+      font-size: 1.06rem;
     }
 
-    .submit-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    .submit-btn:disabled { cursor: not-allowed; opacity: .55; }
+
+    .ramadan-ok-card {
+      margin: 8px 0 18px;
+      padding: 20px;
+      border-radius: 22px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(16, 56, 48, 0.95) 0%, rgba(11, 29, 46, 0.97) 100%);
+      border: 1.5px solid rgba(255, 228, 156, 0.52);
     }
 
-    .msg-box {
+    .ramadan-ok-title { margin: 6px 0; color: #ffe9a8; font-size: 1.22rem; font-weight: bold; }
+    .ramadan-ok-sub { margin: 0; color: #d9f7ea; font-size: .95rem; line-height: 1.8; }
+    .ramadan-ok-meta {
+      margin-top: 10px;
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: rgba(5, 14, 24, 0.45);
+      border: 1px solid rgba(234, 184, 76, 0.25);
+      color: var(--gold-bright);
+      font-size: .82rem;
+    }
+
+    .banner {
       display: none;
-      margin-bottom: 14px;
+      text-align: center;
       padding: 14px;
-      border-radius: 14px;
-      text-align: center;
-      line-height: 1.7;
+      border-radius: 13px;
+      line-height: 1.8;
+      margin-bottom: 8px;
     }
 
-    .msg-box.ok {
-      display: block;
-      background: rgba(38, 180, 132, 0.16);
-      border: 1px solid rgba(38, 180, 132, 0.5);
-      color: #d8faed;
+    .banner.show { display: block; }
+    .banner.warn {
+      background: rgba(255, 155, 142, 0.14);
+      border: 1px solid rgba(255, 155, 142, 0.42);
+      color: #ffc6be;
     }
 
-    .msg-box.warn {
-      display: block;
-      background: rgba(255, 157, 144, 0.15);
-      border: 1px solid rgba(255, 157, 144, 0.45);
-      color: #ffd0c9;
-    }
-
-    footer {
-      text-align: center;
-      color: #93a6be;
-      font-size: 0.82rem;
-      margin-top: 20px;
-    }
+    footer { text-align: center; color: #93a6be; font-size: .8rem; margin-top: 20px; }
 
     @media (max-width: 720px) {
-      .ramadan-badge {
-        position: static;
-        margin: 0 auto 12px;
-        width: 100px;
-        height: 100px;
-      }
-      .row-2 {
-        grid-template-columns: 1fr;
-      }
-      #cannonCanvas {
-        height: 250px;
-      }
+      .ramadan-orbit-badge { position: static; margin: 0 auto 12px; width: 106px; height: 106px; }
+    }
+
+    @media (max-width: 660px) {
+      .two-col { grid-template-columns: 1fr; }
+      canvas#ramadanStage { height: 270px; }
     }
   </style>
 </head>
 <body>
-  <canvas id="skyBg" aria-hidden="true"></canvas>
+  <canvas id="bgSkyCanvas" aria-hidden="true"></canvas>
 
-  <div class="container">
-    <header class="hero">
-      <div class="ramadan-badge" aria-live="polite">
-        <span>متبقي على رمضان</span>
-        <strong id="ramadanDays">--</strong>
-        <span id="ramadanUnit">يوم</span>
+  <div class="page-wrap">
+    <header class="hero-card">
+      <div class="ramadan-orbit-badge" aria-live="polite">
+        <span class="ramadan-orbit-crescent">☽ ✦</span>
+        <span class="ramadan-orbit-caption">متبقي على رمضان</span>
+        <span class="ramadan-orbit-days" id="ramadanDaysLeft">--</span>
+        <span class="ramadan-orbit-unit" id="ramadanUnitLabel">يوم</span>
       </div>
 
-      <div class="tag">✦ المصحف الشريف • شهر القرآن ✦</div>
+      <div class="top-mushaf-emblem">
+        <span class="mushaf-label">✦ المصحف الشريف • شهر القرآن ✦</span>
+      </div>
+
       <h1>مسابقة القرآن الكريم بصهرجت الكبرى</h1>
       <div class="ayah">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ﴾</div>
-      <div class="meta-row">
-        <div class="meta-pill">إشراف: الأستاذ / عمر حسن</div>
-        <div class="meta-pill">رعاية: الأستاذ / محمد عبد الستار</div>
+      <div class="supervisors">
+        <span class="sup-chip">إشراف: الأستاذ / عمر حسن</span>
+        <span class="sup-chip">رعاية: الأستاذ / محمد عبد الستار</span>
       </div>
     </header>
 
-    <section class="stage-card" aria-label="مشهد مدفع رمضان">
-      <canvas id="cannonCanvas"></canvas>
-      <div class="stage-bar">
-        <span>اضغط على المدفع أو الزر لإطلاق القذيفة</span>
-        <button type="button" class="btn-gold" id="fireBtn">ضرب المدفع</button>
+    <div class="scene-box">
+      <canvas id="ramadanStage" title="اضغط على المدفع لإطلاق القنبلة"></canvas>
+      <div class="scene-footer">
+        <span class="scene-note">اضغط على المدفع أو زر الضرب لإطلاق القنبلة المدورة وانفجارها</span>
+        <button type="button" class="cannon-trigger" id="triggerCannonBtn">ضرب المدفع</button>
       </div>
-    </section>
+    </div>
 
-    <main class="form-card">
-      <div class="countdown-title">ينتهي التسجيل في 20 شعبان</div>
-      <div class="countdown-grid" aria-live="polite">
-        <div class="time-box"><strong id="dDays">00</strong><small>يوم</small></div>
-        <div class="time-box"><strong id="dHours">00</strong><small>ساعة</small></div>
-        <div class="time-box"><strong id="dMins">00</strong><small>دقيقة</small></div>
+    <main class="reg-card">
+      <div class="timer-block">
+        <div class="timer-label">ينتهي التسجيل في 20 شعبان</div>
+        <div class="timer-grid" aria-live="polite">
+          <div class="timer-cell"><strong id="days">00</strong><small>يوم</small></div>
+          <div class="timer-cell"><strong id="hours">00</strong><small>ساعة</small></div>
+          <div class="timer-cell"><strong id="minutes">00</strong><small>دقيقة</small></div>
+        </div>
+        <div class="timer-sub" id="deadlineText">سيُغلق النموذج تلقائياً عند انتهاء الموعد.</div>
       </div>
-      <div class="deadline-note" id="deadlineInfo">سيُغلق النموذج تلقائياً عند انتهاء الموعد.</div>
 
-      <div id="msgBox" class="msg-box" role="status"></div>
+      <div id="ramadanSuccessBox" class="ramadan-ok-card" style="display:none;" role="status" aria-live="polite">
+        <div class="ramadan-ok-title">مبارك عليكم.. تم تسجيلكم بنجاح في رحاب القرآن</div>
+        <p class="ramadan-ok-sub">نوّرتم المسابقة بنور كتاب الله، نسأل الله أن يبارك في حفظكم ويجعل القرآن ربيع قلوبكم في رمضان وكل حين.</p>
+        <div class="ramadan-ok-meta" id="registeredSummary">مسابقة القرآن الكريم بصهرجت الكبرى</div>
+      </div>
 
-      <form id="regForm" novalidate>
-        <div class="row-2">
+      <div id="statusBanner" class="banner" role="status"></div>
+
+      <form id="registrationForm" novalidate>
+        <div class="two-col">
           <div class="field">
-            <label for="fullName">الاسم كاملاً <em>*</em></label>
-            <input id="fullName" name="name" type="text" maxlength="100" placeholder="اكتب الاسم رباعياً" required />
-            <div class="err" id="errName"></div>
+            <label for="name">الاسم كاملاً <em>*</em></label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="اكتب الاسم رباعياً" required>
+            <div class="err-msg" id="nameError"></div>
           </div>
           <div class="field">
             <label for="age">السن <em>*</em></label>
-            <input id="age" name="age" type="number" min="4" max="100" placeholder="مثال: 12" required />
-            <div class="err" id="errAge"></div>
+            <input id="age" name="age" type="number" inputmode="numeric" min="4" max="100" placeholder="مثال: 12" required>
+            <div class="err-msg" id="ageError"></div>
           </div>
         </div>
 
-        <div class="row-2">
+        <div class="two-col">
           <div class="field">
             <label for="branch">فرع المسابقة <em>*</em></label>
             <select id="branch" name="branch" required>
@@ -414,17 +390,17 @@
               <option>3 أجزاء</option>
               <option>جزء عم</option>
             </select>
-            <div class="err" id="errBranch"></div>
+            <div class="err-msg" id="branchError"></div>
           </div>
           <div class="field">
             <label for="phone">رقم الهاتف المصري <em>*</em></label>
-            <input id="phone" name="phone" type="tel" maxlength="11" placeholder="01xxxxxxxxx" required />
-            <div class="hint">11 رقماً يبدأ بـ 010 أو 011 أو 012 أو 015</div>
-            <div class="err" id="errPhone"></div>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx" required>
+            <div class="helper">11 رقماً ويبدأ بـ 010 أو 011 أو 012 أو 015</div>
+            <div class="err-msg" id="phoneError"></div>
           </div>
         </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn">تسجيل في المسابقة</button>
+        <button id="submitBtn" class="submit-btn" type="submit">تسجيل في المسابقة</button>
       </form>
     </main>
 
@@ -432,302 +408,167 @@
   </div>
 
   <script>
-    const CONFIG = {
-      deadlineIso: '2027-01-29T23:59:59+02:00',
-      ramadanIso: '2027-02-08T00:00:00+02:00',
-      spreadsheetId: '1gR8vY2V7z6wxdzmioTaHzRJd59RRNa8tuAoXCLnZJFE',
-      sheetName: 'الورقة 1',
-      scriptUrl: 'https://script.google.com/macros/s/AKfycby5_foJF5ChpEHw-UI2fX9snva94JFdIuY9xcpe2vd6nUPKkonXGWQZHv3oFTfWqs-B/exec'
-    };
+    const DEADLINE_ISO = '2027-01-29T23:59:59+02:00';
+    const RAMADAN_START_ISO = '2027-02-08T00:00:00+02:00';
+    const SPREADSHEET_ID = '1gR8vY2V7z6wxdzmioTaHzRJd59RRNa8tuAoXCLnZJFE';
+    const SHEET_NAME = 'الورقة 1';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5_foJF5ChpEHw-UI2fX9snva94JFdIuY9xcpe2vd6nUPKkonXGWQZHv3oFTfWqs-B/exec';
 
-    const byId = id => document.getElementById(id);
-    const pad2 = n => String(Math.max(0, Math.floor(n))).padStart(2, '0');
-    const deadlineMs = new Date(CONFIG.deadlineIso).getTime();
-    const ramadanMs = new Date(CONFIG.ramadanIso).getTime();
-
-    function setMsg(text, type) {
-      const box = byId('msgBox');
-      box.textContent = text;
-      box.className = 'msg-box ' + type;
-    }
-
-    function clearMsg() {
-      const box = byId('msgBox');
-      box.textContent = '';
-      box.className = 'msg-box';
-    }
-
-    function updateTimers() {
-      const now = Date.now();
-
-      const rDiff = ramadanMs - now;
-      if (rDiff <= 0) {
-        byId('ramadanDays').textContent = '🌙';
-        byId('ramadanUnit').textContent = 'مبارك';
-      } else {
-        const days = Math.ceil(rDiff / 86400000);
-        byId('ramadanDays').textContent = String(days);
-        byId('ramadanUnit').textContent = days === 1 ? 'يوم' : (days <= 10 ? 'أيام' : 'يوماً');
-      }
-
-      const rem = deadlineMs - now;
-      if (rem <= 0) {
-        byId('dDays').textContent = '00';
-        byId('dHours').textContent = '00';
-        byId('dMins').textContent = '00';
-        byId('submitBtn').disabled = true;
-        byId('submitBtn').textContent = 'انتهى التسجيل';
-        setMsg('انتهى التسجيل، تقبّل الله منكم صالح الأعمال.', 'warn');
-        return;
-      }
-
-      byId('dDays').textContent = pad2(rem / 86400000);
-      byId('dHours').textContent = pad2((rem % 86400000) / 3600000);
-      byId('dMins').textContent = pad2((rem % 3600000) / 60000);
-      byId('deadlineInfo').textContent = 'الموعد النهائي: ' + new Intl.DateTimeFormat('ar-EG', {
-        dateStyle: 'full',
-        timeStyle: 'short'
-      }).format(new Date(deadlineMs));
-    }
-
-    updateTimers();
-    setInterval(updateTimers, 1000);
-
-    function normalizePhone(val) {
-      const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
-      return val
-        .replace(/[٠-٩]/g, ch => String(arabicDigits.indexOf(ch)))
-        .replace(/[^\d]/g, '');
-    }
-
-    byId('regForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      clearMsg();
-      ['errName', 'errAge', 'errBranch', 'errPhone'].forEach(id => { byId(id).textContent = ''; });
-
-      if (Date.now() >= deadlineMs) {
-        updateTimers();
-        return;
-      }
-
-      const name = byId('fullName').value.trim().replace(/\s+/g, ' ');
-      const age = byId('age').value.trim();
-      const branch = byId('branch').value;
-      const phone = normalizePhone(byId('phone').value);
-
-      let ok = true;
-      if (name.length < 5) {
-        byId('errName').textContent = 'اكتب الاسم كاملاً بشكل صحيح.';
-        ok = false;
-      }
-      if (!/^\d{1,3}$/.test(age) || Number(age) < 4 || Number(age) > 100) {
-        byId('errAge').textContent = 'أدخل سناً صحيحاً.';
-        ok = false;
-      }
-      if (!branch) {
-        byId('errBranch').textContent = 'اختر فرع المسابقة.';
-        ok = false;
-      }
-      if (!/^01(?:0|1|2|5)\d{8}$/.test(phone)) {
-        byId('errPhone').textContent = 'رقم الهاتف غير صحيح.';
-        ok = false;
-      }
-      if (!ok) return;
-
-      const btn = byId('submitBtn');
-      btn.disabled = true;
-      btn.textContent = 'جارٍ حفظ التسجيل...';
-
-      const payload = {
-        name,
-        age,
-        branch,
-        phone,
-        spreadsheetId: CONFIG.spreadsheetId,
-        sheetName: CONFIG.sheetName
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+        const rad = Math.min(Array.isArray(r) ? (r[0] || 0) : (r || 0), Math.abs(w) / 2, Math.abs(h) / 2);
+        this.beginPath();
+        this.moveTo(x + rad, y);
+        this.arcTo(x + w, y, x + w, y + h, rad);
+        this.arcTo(x + w, y + h, x, y + h, rad);
+        this.arcTo(x, y + h, x, y, rad);
+        this.arcTo(x, y, x + w, y, rad);
+        this.closePath();
+        return this;
       };
+    }
+
+    const $ = id => document.getElementById(id);
+    const form = $('registrationForm');
+    const submitBtn = $('submitBtn');
+    const banner = $('statusBanner');
+    const ramadanSuccessBox = $('ramadanSuccessBox');
+    const deadlineMs = new Date(DEADLINE_ISO).getTime();
+    const ramadanMs = new Date(RAMADAN_START_ISO).getTime();
+    const pad2 = v => String(Math.max(0, Math.floor(v))).padStart(2, '0');
+
+    function updateRamadanCircle() {
+      const diff = ramadanMs - Date.now();
+      if (diff <= 0) {
+        $('ramadanDaysLeft').textContent = '🌙';
+        $('ramadanUnitLabel').textContent = 'مبارك عليكم';
+        return;
+      }
+      const daysLeft = Math.ceil(diff / 86400000);
+      $('ramadanDaysLeft').textContent = String(daysLeft);
+      $('ramadanUnitLabel').textContent = daysLeft === 1 ? 'يوم' : (daysLeft <= 10 ? 'أيام' : 'يوماً');
+    }
+    updateRamadanCircle();
+    setInterval(updateRamadanCircle, 60000);
+
+    function showBanner(text, kind = 'warn') {
+      ramadanSuccessBox.style.display = 'none';
+      banner.textContent = text;
+      banner.className = 'banner show ' + kind;
+    }
+
+    function showRamadanSuccess(participantName, branchName, serialNo) {
+      banner.className = 'banner';
+      banner.textContent = '';
+      const serialText = serialNo ? `  •  رقم التسجيل: #${serialNo}` : '';
+      $('registeredSummary').textContent = `✦ الاسم: ${participantName}  •  الفرع: ${branchName}${serialText} ✦`;
+      ramadanSuccessBox.style.display = 'block';
+      ramadanSuccessBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function lockForm() {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'انتهى التسجيل';
+      showBanner('انتهى التسجيل، تقبّل الله منكم صالح الأعمال.', 'warn');
+    }
+
+    function updateCountdown() {
+      const rem = deadlineMs - Date.now();
+      if (rem <= 0) {
+        ['days', 'hours', 'minutes'].forEach(id => $(id).textContent = '00');
+        lockForm();
+        return;
+      }
+      $('days').textContent = pad2(rem / 86400000);
+      $('hours').textContent = pad2((rem % 86400000) / 3600000);
+      $('minutes').textContent = pad2((rem % 3600000) / 60000);
+      $('deadlineText').textContent = 'الموعد النهائي: ' + new Intl.DateTimeFormat('ar-EG', { dateStyle: 'full', timeStyle: 'short' }).format(new Date(deadlineMs));
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function cleanPhone(raw) {
+      return raw.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^\d]/g, '');
+    }
+
+    function resetErrors() {
+      ['name', 'age', 'branch', 'phone'].forEach(k => $(k + 'Error').textContent = '');
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      resetErrors();
+      if (Date.now() >= deadlineMs) {
+        lockForm();
+        return;
+      }
+      const name = $('name').value.trim().replace(/\s+/g, ' ');
+      const age = $('age').value.trim();
+      const branch = $('branch').value;
+      const phone = cleanPhone($('phone').value);
+      let valid = true;
+      const fail = (id, msg) => { $(id + 'Error').textContent = msg; valid = false; };
+
+      if (name.length < 5) fail('name', 'اكتب الاسم كاملاً بشكل صحيح.');
+      if (!/^\d{1,3}$/.test(age) || +age < 4 || +age > 100) fail('age', 'أدخل سناً صحيحاً.');
+      if (!branch) fail('branch', 'اختر فرع المسابقة.');
+      if (!/^01(?:0|1|2|5)\d{8}$/.test(phone)) fail('phone', 'رقم الهاتف غير صحيح.');
+      if (!valid) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جارٍ حفظ التسجيل...';
+      const payloadObj = { name, age, branch, phone, spreadsheetId: SPREADSHEET_ID, sheetName: SHEET_NAME };
 
       try {
-        await fetch(CONFIG.scriptUrl, {
+        const res = await fetch(SCRIPT_URL, {
           method: 'POST',
-          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payloadObj)
         });
-        byId('regForm').reset();
-        setMsg(`تم تسجيل (${name}) بنجاح في فرع (${branch}). مبارك عليكم.`, 'ok');
-        fireCannon();
-      } catch (err) {
-        setMsg('حدث خطأ أثناء الإرسال. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.', 'warn');
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch { data = { ok: res.ok }; }
+        if (data && data.ok !== false) {
+          form.reset();
+          showRamadanSuccess(name, branch, data.serial);
+          if (typeof launchCannonBlast === 'function') launchCannonBlast();
+        } else {
+          showBanner((data && data.message) || 'تعذر إتمام التسجيل.');
+        }
+      } catch {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payloadObj)
+          });
+          form.reset();
+          showRamadanSuccess(name, branch);
+          if (typeof launchCannonBlast === 'function') launchCannonBlast();
+        } catch {
+          showBanner('تعذر الاتصال بالخادم. تأكد من رابط /exec وإعدادات النشر ثم حاول مرة أخرى.');
+        }
       } finally {
         if (Date.now() < deadlineMs) {
-          btn.disabled = false;
-          btn.textContent = 'تسجيل في المسابقة';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'تسجيل في المسابقة';
         }
       }
     });
 
-    /* Background Stars */
-    const bgCanvas = byId('skyBg');
+    /* Falling Ramadan Stars, Crescents & Mini Lanterns Across Full Background */
+    const bgCanvas = $('bgSkyCanvas');
     const bgCtx = bgCanvas.getContext('2d');
-    const stars = Array.from({ length: 42 }, (_, i) => ({
-      x: (i * 97) % 1000 / 1000,
-      y: (i * 61) % 1000 / 1000,
-      r: (i % 3) + 1.2,
-      v: 0.00025 + (i % 4) * 0.00012
-    }));
+    let bgW = 0, bgH = 0, bgDpr = 1;
+    const fallingItems = [];
 
-    function drawBg() {
-      const w = bgCanvas.width = window.innerWidth;
-      const h = bgCanvas.height = window.innerHeight;
-      bgCtx.clearRect(0, 0, w, h);
-      bgCtx.fillStyle = 'rgba(255, 230, 158, 0.45)';
-      for (const s of stars) {
-        s.y = (s.y + s.v) % 1;
-        bgCtx.beginPath();
-        bgCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
-        bgCtx.fill();
-      }
-      requestAnimationFrame(drawBg);
-    }
-    requestAnimationFrame(drawBg);
-
-    /* Cannon Canvas */
-    const cCanvas = byId('cannonCanvas');
-    const cCtx = cCanvas.getContext('2d');
-    let recoil = 0;
-    const balls = [];
-    const particles = [];
-
-    function fireCannon() {
-      recoil = 16;
-      const w = cCanvas.clientWidth || 600;
-      const h = cCanvas.clientHeight || 300;
-      const startX = Math.min(w * 0.24, 190) + 36;
-      const startY = h - 78;
-      balls.push({ x: startX, y: startY, vx: 6.5, vy: -5.2, r: 8 });
-      for (let i = 0; i < 18; i++) {
-        const ang = -0.8 + Math.random() * 1.1;
-        const spd = 2 + Math.random() * 5;
-        particles.push({
-          x: startX,
-          y: startY,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          life: 1,
-          color: i % 2 === 0 ? '#ffe69e' : '#ff9d3b'
-        });
-      }
-    }
-
-    cCanvas.addEventListener('click', fireCannon);
-    byId('fireBtn').addEventListener('click', fireCannon);
-
-    function renderStage() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = cCanvas.clientWidth || 600;
-      const h = cCanvas.clientHeight || 300;
-      if (cCanvas.width !== Math.round(w * dpr) || cCanvas.height !== Math.round(h * dpr)) {
-        cCanvas.width = Math.round(w * dpr);
-        cCanvas.height = Math.round(h * dpr);
-      }
-      cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      cCtx.fillStyle = '#071222';
-      cCtx.fillRect(0, 0, w, h);
-
-      const groundY = h - 24;
-      cCtx.fillStyle = '#0e2038';
-      cCtx.fillRect(0, groundY, w, 24);
-
-      /* Hanging Crescent */
-      const cx = w * 0.52;
-      cCtx.strokeStyle = '#eab84c';
-      cCtx.lineWidth = 2;
-      cCtx.beginPath();
-      cCtx.moveTo(cx, 0);
-      cCtx.lineTo(cx, 54);
-      cCtx.stroke();
-
-      cCtx.fillStyle = '#ffe69e';
-      cCtx.beginPath();
-      cCtx.arc(cx, 76, 22, -0.7, Math.PI * 1.15);
-      cCtx.arc(cx + 9, 72, 17, Math.PI * 1.12, -0.65, true);
-      cCtx.closePath();
-      cCtx.fill();
-
-      /* Cannon */
-      const baseX = Math.min(w * 0.24, 190) - recoil;
-      const baseY = groundY - 22;
-      recoil *= 0.85;
-
-      cCtx.save();
-      cCtx.translate(baseX, baseY - 12);
-      cCtx.rotate(-0.32);
-      cCtx.fillStyle = '#b97240';
-      cCtx.fillRect(-34, -10, 74, 20);
-      cCtx.restore();
-
-      cCtx.fillStyle = '#582814';
-      cCtx.beginPath();
-      cCtx.arc(baseX, baseY, 18, 0, Math.PI * 2);
-      cCtx.fill();
-      cCtx.fillStyle = '#eab84c';
-      cCtx.beginPath();
-      cCtx.arc(baseX, baseY, 5, 0, Math.PI * 2);
-      cCtx.fill();
-
-      /* Balls */
-      for (let i = balls.length - 1; i >= 0; i--) {
-        const b = balls[i];
-        b.x += b.vx;
-        b.y += b.vy;
-        b.vy += 0.16;
-
-        cCtx.fillStyle = '#d4dde8';
-        cCtx.beginPath();
-        cCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        cCtx.fill();
-
-        if (b.y >= groundY - b.r || b.x > w + 20) {
-          for (let k = 0; k < 22; k++) {
-            const a = (Math.PI * 2 * k) / 22;
-            const sp = 1.5 + Math.random() * 4.5;
-            particles.push({
-              x: b.x,
-              y: Math.min(b.y, groundY - 4),
-              vx: Math.cos(a) * sp,
-              vy: Math.sin(a) * sp - 1,
-              life: 1,
-              color: k % 2 === 0 ? '#ffe69e' : '#26b484'
-            });
-          }
-          balls.splice(i, 1);
-        }
-      }
-
-      /* Sparks */
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.12;
-        p.life -= 0.025;
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        cCtx.globalAlpha = p.life;
-        cCtx.fillStyle = p.color;
-        cCtx.beginPath();
-        cCtx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
-        cCtx.fill();
-      }
-      cCtx.globalAlpha = 1;
-
-      requestAnimationFrame(renderStage);
-    }
-    requestAnimationFrame(renderStage);
-  </script>
-</body>
-</html
+    function initFallingItems() {
+      fallingItems.length = 0;
+      const total = Math.max(30, Math.min(54, Math.floor((bgW * bgH) / 25000)));
+      for (let i = 0; i < total; i++) {
+        const kind = i % 7 === 0 ? 'lantern' : (i % 3 === 0 ? 'crescent' : 'star');
+        fallingItems.push({
+          x: Math.random() * bgW,
+          y: Math.random() * bgH,
+          size: kind === 'lantern' ? (8 + Math.random() * 5) : (kind === 'crescent' ? (9 + Math.random() * 7.5) : (4 + Math
