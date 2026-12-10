@@ -8,10 +8,11 @@
   <style>
     :root {
       --bg: #07111e;
-      --surface: rgba(13, 27, 46, 0.86);
-      --surface-2: rgba(19, 39, 66, 0.92);
+      --surface: rgba(13, 27, 46, 0.88);
+      --surface-2: rgba(19, 39, 66, 0.94);
       --gold: #eab84c;
       --gold-bright: #ffe49c;
+      --amber: #d88b28;
       --emerald: #28b485;
       --text: #f9f5eb;
       --muted: #b7c6d9;
@@ -275,12 +276,46 @@
     .ramadan-ok-meta {
       margin-top: 10px;
       display: inline-block;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 10px;
       background: rgba(5, 14, 24, 0.45);
       border: 1px solid rgba(234, 184, 76, 0.25);
       color: var(--gold-bright);
-      font-size: .82rem;
+      font-size: .85rem;
+      line-height: 1.7;
+    }
+
+    .slip-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slip-btn {
+      cursor: pointer;
+      border: 1px solid rgba(255, 228, 156, 0.45);
+      border-radius: 10px;
+      padding: 7px 14px;
+      background: rgba(234, 184, 76, 0.16);
+      color: var(--gold-bright);
+      font: inherit;
+      font-size: .84rem;
+      font-weight: bold;
+    }
+
+    .slip-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(6, 15, 26, 0.85);
+      border: 1px dashed rgba(255, 228, 156, 0.45);
+      text-align: right;
+      font-size: .88rem;
+      line-height: 1.9;
+      color: #f8f5ec;
     }
 
     .banner {
@@ -358,6 +393,11 @@
         <div class="ramadan-ok-title">مبارك عليكم.. تم تسجيلكم بنجاح في رحاب القرآن</div>
         <p class="ramadan-ok-sub">نوّرتم المسابقة بنور كتاب الله، نسأل الله أن يبارك في حفظكم ويجعل القرآن ربيع قلوبكم في رمضان وكل حين.</p>
         <div class="ramadan-ok-meta" id="registeredSummary">مسابقة القرآن الكريم بصهرجت الكبرى</div>
+        <div class="slip-actions">
+          <button type="button" class="slip-btn" id="toggleSlipBtn">عرض / إخفاء إيصال التسجيل</button>
+          <button type="button" class="slip-btn" id="printSlipBtn">طباعة الإيصال</button>
+        </div>
+        <div class="slip-box" id="slipBox"></div>
       </div>
 
       <div id="statusBanner" class="banner" role="status"></div>
@@ -412,7 +452,7 @@
     const RAMADAN_START_ISO = '2027-02-08T00:00:00+02:00';
     const SPREADSHEET_ID = '1gR8vY2V7z6wxdzmioTaHzRJd59RRNa8tuAoXCLnZJFE';
     const SHEET_NAME = 'الورقة 1';
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5_foJF5ChpEHw-UI2fX9snva94JFdIuY9xcpe2vd6nUPKkonXGWQZHv3oFTfWqs-B/exec';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx6TM7iIsjcfxP2iEHjFDvFtHJXRY0yjpVdxWvbO9HzdNr-Wr-o2LOXD2reCpSN1STPKQ/exec';
 
     if (!CanvasRenderingContext2D.prototype.roundRect) {
       CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
@@ -433,9 +473,11 @@
     const submitBtn = $('submitBtn');
     const banner = $('statusBanner');
     const ramadanSuccessBox = $('ramadanSuccessBox');
+    const slipBox = $('slipBox');
     const deadlineMs = new Date(DEADLINE_ISO).getTime();
     const ramadanMs = new Date(RAMADAN_START_ISO).getTime();
     const pad2 = v => String(Math.max(0, Math.floor(v))).padStart(2, '0');
+    let lastReceipt = null;
 
     function updateRamadanCircle() {
       const diff = ramadanMs - Date.now();
@@ -457,14 +499,42 @@
       banner.className = 'banner show ' + kind;
     }
 
-    function showRamadanSuccess(participantName, branchName, serialNo) {
+    function renderSlipHtml(rec) {
+      return `
+        <div><strong>إيصال تسجيل — مسابقة القرآن الكريم بصهرجت الكبرى</strong></div>
+        <div>رقم الترقيم: <strong>${rec.serial ? '#' + rec.serial : 'محفوظ في الجدول'}</strong></div>
+        <div>الاسم: <strong>${rec.name}</strong></div>
+        <div>السن: <strong>${rec.age}</strong> — الفرع: <strong>${rec.branch}</strong></div>
+        <div>رقم الهاتف: <strong>${rec.phone}</strong></div>
+        <div>تاريخ التسجيل: <strong>${rec.dateStr}</strong></div>
+      `;
+    }
+
+    function showRamadanSuccess(participantName, ageVal, branchName, phoneVal, serialNo) {
       banner.className = 'banner';
       banner.textContent = '';
-      const serialText = serialNo ? `  •  رقم التسجيل: #${serialNo}` : '';
+      const dateStr = new Intl.DateTimeFormat('ar-EG', { dateStyle: 'medium' }).format(new Date());
+      lastReceipt = { name: participantName, age: ageVal, branch: branchName, phone: phoneVal, serial: serialNo || '', dateStr };
+      const serialText = serialNo ? `  •  رقم الترقيم: #${serialNo}` : '';
       $('registeredSummary').textContent = `✦ الاسم: ${participantName}  •  الفرع: ${branchName}${serialText} ✦`;
+      slipBox.innerHTML = renderSlipHtml(lastReceipt);
+      slipBox.style.display = 'block';
       ramadanSuccessBox.style.display = 'block';
       ramadanSuccessBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+
+    $('toggleSlipBtn').addEventListener('click', () => {
+      if (!lastReceipt) return;
+      slipBox.style.display = slipBox.style.display === 'none' ? 'block' : 'none';
+    });
+
+    $('printSlipBtn').addEventListener('click', () => {
+      if (!lastReceipt) return;
+      const w = window.open('', '_blank', 'width=460,height=540');
+      if (!w) return;
+      w.document.write(`<html lang="ar" dir="rtl"><head><title>إيصال التسجيل</title><style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;line-height:2;}</style></head><body>${renderSlipHtml(lastReceipt)}<script>window.print();<\/script></body></html>`);
+      w.document.close();
+    });
 
     function lockForm() {
       submitBtn.disabled = true;
@@ -507,68 +577,4 @@
       const branch = $('branch').value;
       const phone = cleanPhone($('phone').value);
       let valid = true;
-      const fail = (id, msg) => { $(id + 'Error').textContent = msg; valid = false; };
-
-      if (name.length < 5) fail('name', 'اكتب الاسم كاملاً بشكل صحيح.');
-      if (!/^\d{1,3}$/.test(age) || +age < 4 || +age > 100) fail('age', 'أدخل سناً صحيحاً.');
-      if (!branch) fail('branch', 'اختر فرع المسابقة.');
-      if (!/^01(?:0|1|2|5)\d{8}$/.test(phone)) fail('phone', 'رقم الهاتف غير صحيح.');
-      if (!valid) return;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'جارٍ حفظ التسجيل...';
-      const payloadObj = { name, age, branch, phone, spreadsheetId: SPREADSHEET_ID, sheetName: SHEET_NAME };
-
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payloadObj)
-        });
-        const rawText = await res.text();
-        let data = null;
-        try { data = JSON.parse(rawText); } catch { data = { ok: res.ok }; }
-        if (data && data.ok !== false) {
-          form.reset();
-          showRamadanSuccess(name, branch, data.serial);
-          if (typeof launchCannonBlast === 'function') launchCannonBlast();
-        } else {
-          showBanner((data && data.message) || 'تعذر إتمام التسجيل.');
-        }
-      } catch {
-        try {
-          await fetch(SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payloadObj)
-          });
-          form.reset();
-          showRamadanSuccess(name, branch);
-          if (typeof launchCannonBlast === 'function') launchCannonBlast();
-        } catch {
-          showBanner('تعذر الاتصال بالخادم. تأكد من رابط /exec وإعدادات النشر ثم حاول مرة أخرى.');
-        }
-      } finally {
-        if (Date.now() < deadlineMs) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'تسجيل في المسابقة';
-        }
-      }
-    });
-
-    /* Falling Ramadan Stars, Crescents & Mini Lanterns Across Full Background */
-    const bgCanvas = $('bgSkyCanvas');
-    const bgCtx = bgCanvas.getContext('2d');
-    let bgW = 0, bgH = 0, bgDpr = 1;
-    const fallingItems = [];
-
-    function initFallingItems() {
-      fallingItems.length = 0;
-      const total = Math.max(30, Math.min(54, Math.floor((bgW * bgH) / 25000)));
-      for (let i = 0; i < total; i++) {
-        const kind = i % 7 === 0 ? 'lantern' : (i % 3 === 0 ? 'crescent' : 'star');
-        fallingItems.push({
-          x: Math.random() * bgW,
-          y: Math.random() * bgH,
-          size: kind === 'lantern' ? (8 + Math.random() * 5) : (kind === 'crescent' ? (9 + Math.random() * 7.5) : (4 + Math
+      const f
