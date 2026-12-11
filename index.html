@@ -1,348 +1,372 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06120e">
 <title>مسابقة القرآن الكريم بصهرجت الكبرى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri+Quran&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#051124;--navy2:#081c3a;--green:#0b5d3b;--green2:#128052;--gold:#e5b244;--gold2:#ffe599;--ink:#10233d;--paper:#fffdf6;--muted:#c6d4e6;--shadow:0 18px 50px #02112670}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Tahoma","Arial",sans-serif;color:#f7f4e8;background:radial-gradient(circle at 50% -10%,#1c4b65 0,#081c3a 36%,#051124 72%);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1180px,94%);margin:auto}
-#bgSky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.shell{position:relative;z-index:1}
-.hero{text-align:center;padding:34px 0 22px;position:relative}.hero:after{content:"";display:block;height:2px;margin:24px auto 0;width:min(760px,80%);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.lanterns-title-row{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:nowrap}
-.swing-lantern{width:76px;height:124px;transform-origin:50% 10%;animation:swingLantern 3s ease-in-out infinite;flex-shrink:0;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
-.swing-lantern.left{animation-delay:0s}
-.swing-lantern.right{animation-delay:-1.5s}
-@keyframes swingLantern{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
-.title{font-family:"DecoType Naskh","Aref Ruqaa","Amiri","Traditional Arabic",Georgia,"Tahoma",sans-serif;color:var(--gold2);margin:0;line-height:1.18;text-shadow:0 4px 22px #000,0 0 30px #e5b24466,2px 2px 0 #7a4b0b;font-weight:900;letter-spacing:.4px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 14px;border-top:2px solid rgba(229,178,68,.45);border-bottom:2px solid rgba(229,178,68,.55)}
-.title-top{font-size:clamp(1.55rem,3.6vw,2.75rem);color:var(--gold2)}
-.title-bottom{font-size:clamp(2.1rem,4.9vw,3.85rem);color:#fff2bd;text-shadow:0 4px 24px #000,0 0 34px #e5b24488,2px 3px 0 #6e4107}
-.sub-greeting{color:#ffe9ad;font-size:clamp(1.02rem,2.1vw,1.3rem);margin:10px auto 10px;max-width:780px}
-.ayah{font-family:Georgia,serif;font-size:clamp(1.15rem,2.3vw,1.65rem);color:#fff;margin:10px auto;max-width:900px}.credits-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:14px}
-.credit-box{background:rgba(11,93,59,.28);border:1.5px solid var(--gold);border-radius:14px;padding:8px 18px;color:#e7f5ee;font-size:.98rem;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-.credit-box span{color:#c8e7d7;margin-left:6px}
-.credit-box b{color:var(--gold2)}.scene-card,.form-card,.receipt-card{background:linear-gradient(145deg,#0d2b4eeb,#07172de8);border:1px solid #e5b24466;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}.scene-card{position:relative;margin:18px auto 26px}.scene-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #ffffff18}.scene-head h2{margin:0;color:var(--gold2);font-size:1.2rem}.scene-note{color:#bad5ca;font-size:.86rem}.canvas-box{height:390px;position:relative;background:linear-gradient(#06152c,#0a2840 62%,#0d513d)}#sky{display:block;width:100%;height:100%;cursor:pointer}.cannon-bar{display:flex;justify-content:center;padding:12px 16px;background:#07172d;border-top:1px solid #ffffff18}.cannon-button{background:linear-gradient(#ffe599,#d99821);border:2px solid #fff2b8;color:#07172d;border-radius:12px;padding:10px 24px;font-weight:800;box-shadow:0 4px 0 #7d5212}.cannon-button:active{transform:translateY(2px)}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}.form-card{padding:24px}.section-title{margin:0 0 16px;color:var(--gold2);font-size:1.55rem}.lead{color:#c7dfd5;margin-top:-5px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-weight:700;color:#f7ecc1}.field input,.field select,.eval-table input,.eval-table textarea{width:100%;border:1px solid #ffffff2b;background:#fff;color:#15213a;border-radius:12px;padding:12px;outline:none}.field input:focus,.field select:focus,.eval-table input:focus,.eval-table textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e5b24425}.hint{color:#a8c7bb;font-size:.78rem}.submit{width:100%;margin-top:18px;border:0;border-radius:13px;padding:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1c170c;font-weight:900;font-size:1.05rem}.submit:disabled{opacity:.65;cursor:not-allowed}.status{min-height:25px;margin:13px 0 0;text-align:center;font-weight:700}.status.error{color:#ffb4ad}.status.ok{color:#b9f2c8}.receipt-card{padding:24px;color:#fff;background:linear-gradient(145deg,#0c563d,#073b32)}.receipt-card h2{color:var(--gold2);margin-top:0}.receipt{background:var(--paper);color:var(--ink);border-radius:15px;padding:18px;margin-top:14px;border:2px dashed var(--gold);display:none}.receipt.show{display:block}.receipt-head{text-align:center;border-bottom:1px solid #d7bb6a;padding-bottom:10px;margin-bottom:12px}.receipt-head h3{margin:4px 0;color:var(--green)}.receipt-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #e9e2c8}.receipt-row span:first-child{color:#617080}
-.eval-box{margin-top:14px;padding-top:12px;border-top:2px solid #d7bb6a}
-.eval-title{font-weight:900;color:var(--green);margin-bottom:8px;font-size:1.02rem}
-.eval-table{width:100%;border-collapse:collapse;font-size:.88rem}
-.eval-table th,.eval-table td{border:1px solid #dfd3aa;padding:7px 8px;text-align:right}
-.eval-table th{background:#f5eed4;color:var(--ink)}
-.eval-table input{padding:6px 8px;border-radius:8px;border:1px solid #c9b985;text-align:center}
-.eval-notes{margin-top:10px}
-.eval-notes textarea{min-height:62px;resize:vertical;border-radius:10px;border:1px solid #c9b985;padding:8px}
-.eval-total{margin-top:8px;display:flex;justify-content:space-between;font-weight:900;color:var(--green);font-size:.96rem}
-.receipt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.receipt-actions button{flex:1;min-width:120px;padding:10px;border-radius:10px;border:1px solid var(--gold);background:#fff8dc;color:var(--ink);font-weight:700}.success-banner{display:none;margin:0 0 16px;padding:15px;border-radius:14px;background:#0f7b4d;color:#fff;border:1px solid #78e6af}.success-banner.show{display:block}.footer{text-align:center;color:#a9c5bb;padding:28px 0 35px;font-size:.88rem}.toast{position:fixed;bottom:20px;left:20px;right:20px;max-width:480px;margin:auto;background:#07172d;color:#fff;border:1px solid var(--gold);padding:14px 18px;border-radius:12px;text-align:center;opacity:0;pointer-events:none;transform:translateY(15px);transition:.3s;z-index:9}.toast.show{opacity:1;transform:none}
-@media(max-width:820px){
-  .grid{grid-template-columns:1fr}
-  .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .scene-head{align-items:flex-start;flex-direction:column}
-  .canvas-box{height:320px}
-  .lanterns-title-row{gap:10px}
-  .swing-lantern{width:54px;height:90px}
-  .title-top{font-size:clamp(1.25rem,4.6vw,1.9rem)}
-  .title-bottom{font-size:clamp(1.65rem,6.2vw,2.55rem)}
+:root{--bg:#06120e;--bg2:#0b2219;--gold:#e2b94a;--gold2:#f6df8e;--green:#1f9a63;--green2:#0f5c3b;--ink:#f3ecd2;--err:#ff8a80}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at top,#0d3324 0,var(--bg) 60%) fixed;line-height:1.7;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header,main,footer,#rec{position:relative;z-index:1}
+header{text-align:center;padding:22px 12px 8px}
+.top{display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,3vw,30px)}
+.lan{width:clamp(64px,17vw,130px);flex:none;transform-origin:50% 0;animation:sw 3.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,190,60,.55))}
+.lan.b{animation-delay:-1.7s}
+@keyframes sw{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+h1{margin:0;font-family:'Aref Ruqaa','Amiri',serif;font-weight:700;line-height:1.35;font-size:clamp(34px,9vw,76px);background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#b98a21);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 30px rgba(226,185,74,.25);padding:14px 4px 0}
+h1 span{display:block}
+.ayah{font-family:'Amiri Quran','Amiri',serif;font-size:clamp(20px,5vw,32px);color:var(--gold2);margin:14px auto 18px;max-width:760px;line-height:2;padding:0 8px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto}
+.sp div{border:2px solid var(--gold);border-radius:14px;padding:10px 6px;font-weight:700;font-size:clamp(14px,3.6vw,20px);color:#2a1d00;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#c99a2e);box-shadow:0 4px 18px rgba(226,185,74,.3),inset 0 0 0 3px rgba(255,255,255,.25)}
+main{max-width:760px;margin:0 auto;padding:18px 14px 30px}
+.card{background:rgba(8,32,23,.82);border:1px solid rgba(226,185,74,.45);border-radius:18px;padding:18px;margin-top:20px;box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+h2{margin:0 0 12px;font-family:'Aref Ruqaa','Amiri',serif;color:var(--gold);font-size:clamp(24px,6vw,34px);text-align:center}
+#scene{display:block;width:100%;height:clamp(230px,55vw,320px);border-radius:14px;border:1px solid rgba(226,185,74,.4);cursor:pointer;touch-action:manipulation;background:#04100c}
+.btn{font-family:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;color:#2a1d00;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 4px 14px rgba(226,185,74,.35);transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.g{color:#fff;background:linear-gradient(135deg,var(--green),var(--green2))}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,#scene:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.c{text-align:center;margin-top:12px}
+label{display:block;font-weight:600;margin:12px 0 4px;color:var(--gold2)}
+input,select,textarea{width:100%;font-family:inherit;font-size:17px;color:var(--ink);background:#0a2a1f;border:1.5px solid rgba(226,185,74,.5);border-radius:10px;padding:11px 12px}
+select option{background:#0a2a1f;color:var(--ink)}
+.fe{color:var(--err);font-size:14px;min-height:20px}
+#msg{display:none;margin-top:12px;padding:12px;border-radius:10px;font-weight:600;text-align:center}
+#msg.err{display:block;background:rgba(255,80,60,.14);border:1px solid var(--err);color:var(--err)}
+#msg.ok{display:block;background:rgba(31,154,99,.18);border:1px solid var(--green);color:#9ff0c6}
+#rec{max-width:760px;margin:0 auto;padding:0 14px 30px;display:none}
+#rec.show{display:block}
+.paper{background:#fffdf4;color:#14281e;border:3px double #b98a21;border-radius:14px;padding:20px}
+.paper h2{color:#0f5c3b;margin-bottom:4px}
+.paper .sub{text-align:center;color:#7a5a10;font-weight:700;margin-bottom:10px}
+.info{width:100%;border-collapse:collapse;margin:8px 0 14px}
+.info td{border:1px solid #c9b46a;padding:7px 10px}
+.info td:first-child{background:#f3ead0;font-weight:700;width:34%}
+.ev{width:100%;border-collapse:collapse;text-align:center}
+.ev th,.ev td{border:1px solid #8a7a3a;padding:8px}
+.ev th{background:#0f5c3b;color:#fff}
+.ev td:first-child{text-align:right;font-weight:700}
+.ev input{background:#fff;color:#000;border:1px solid #777;text-align:center;padding:6px;font-size:16px;max-width:100px}
+.ev tfoot td{background:#f3ead0;font-weight:700}
+#tot{font-size:20px;color:#0f5c3b}
+.paper textarea{background:#fff;color:#000;border:1px solid #777;min-height:80px;resize:vertical}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;padding:10px 12px 28px;color:#b9c9b4;font-size:14px}
+@media (prefers-reduced-motion:reduce){.lan{animation-duration:8s}}
+@media print{
+body{background:#fff!important;color:#000}
+body>*:not(#rec){display:none!important}
+#rec{display:block!important;padding:0;max-width:none}
+.paper{border:2px solid #000;box-shadow:none}
+.acts{display:none!important}
+.ev input{border:none;max-width:none}
+.paper textarea{border:1px solid #000;min-height:90px}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-@media print{body{background:#fff;color:#111}#bgSky,.hero,.scene-card,.form-card,.footer,.receipt-actions,.success-banner,.cannon-bar{display:none!important}.shell{width:100%}.receipt-card{box-shadow:none;border:0;background:#fff;color:#111;padding:0}.receipt{display:block!important;border:2px solid #b9912e;max-width:740px;margin:auto}.receipt-card h2{color:#111;text-align:center}}
 </style>
 </head>
 <body>
-<canvas id="bgSky" aria-hidden="true"></canvas>
-<main class="shell">
-<header class="hero">
-  <div class="lanterns-title-row">
-    <svg class="swing-lantern left" viewBox="0 0 80 130" aria-hidden="true">
-      <line x1="40" y1="0" x2="40" y2="14" stroke="#ffe599" stroke-width="2.5"/>
-      <circle cx="40" cy="17" r="4.5" fill="none" stroke="#e5b244" stroke-width="2.2"/>
-      <polygon points="16,36 40,21 64,36" fill="#e5b244" stroke="#ffe599" stroke-width="1.2"/>
-      <path d="M20,36 L60,36 L66,64 L58,92 L22,92 L14,64 Z" fill="#0b5d3b" stroke="#ffe599" stroke-width="2.2"/>
-      <line x1="20" y1="36" x2="22" y2="92" stroke="#e5b244" stroke-width="1.6"/>
-      <line x1="60" y1="36" x2="58" y2="92" stroke="#e5b244" stroke-width="1.6"/>
-      <rect x="31" y="48" width="18" height="30" rx="7" fill="#ffe599"/>
-      <polygon points="22,92 58,92 40,114" fill="#e5b244" stroke="#ffe599" stroke-width="1.2"/>
-      <circle cx="40" cy="120" r="4.5" fill="#ffe599"/>
-    </svg>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-    <h1 class="title"><span class="title-top">مسابقة القرآن الكريم</span><span class="title-bottom">بصهرجت الكبرى</span></h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="lantern" viewBox="0 0 100 190">
+<line x1="50" y1="0" x2="50" y2="34" stroke="#e2b94a" stroke-width="3"/>
+<circle cx="50" cy="36" r="5" fill="none" stroke="#e2b94a" stroke-width="3"/>
+<path d="M36 52 Q50 36 64 52 Z" fill="#e2b94a"/>
+<rect x="34" y="52" width="32" height="7" rx="2" fill="#b98a21"/>
+<path d="M34 59 H66 L80 100 Q82 128 66 144 H34 Q18 128 20 100 Z" fill="#ffb938" stroke="#e2b94a" stroke-width="3"/>
+<path d="M34 59 H66 L80 100 Q82 128 66 144 H34 Q18 128 20 100 Z" fill="url(#lg)" opacity=".85"/>
+<path d="M50 59 V144 M35 59 Q28 100 34 144 M65 59 Q72 100 66 144" stroke="#7a4f00" stroke-width="2" fill="none"/>
+<path d="M50 80 L56 92 L50 104 L44 92 Z" fill="#fff6c8" opacity=".9"/>
+<rect x="32" y="144" width="36" height="7" rx="2" fill="#b98a21"/>
+<path d="M38 151 H62 L56 168 H44 Z" fill="#e2b94a"/>
+<circle cx="50" cy="176" r="5" fill="#1f9a63"/>
+<path d="M50 181 V190" stroke="#1f9a63" stroke-width="3"/>
+</symbol>
+<radialGradient id="lg" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff9d1c" stop-opacity="0"/></radialGradient>
+</defs>
+</svg>
 
-    <svg class="swing-lantern right" viewBox="0 0 80 130" aria-hidden="true">
-      <line x1="40" y1="0" x2="40" y2="14" stroke="#ffe599" stroke-width="2.5"/>
-      <circle cx="40" cy="17" r="4.5" fill="none" stroke="#e5b244" stroke-width="2.2"/>
-      <polygon points="16,36 40,21 64,36" fill="#e5b244" stroke="#ffe599" stroke-width="1.2"/>
-      <path d="M20,36 L60,36 L66,64 L58,92 L22,92 L14,64 Z" fill="#0b5d3b" stroke="#ffe599" stroke-width="2.2"/>
-      <line x1="20" y1="36" x2="22" y2="92" stroke="#e5b244" stroke-width="1.6"/>
-      <line x1="60" y1="36" x2="58" y2="92" stroke="#e5b244" stroke-width="1.6"/>
-      <rect x="31" y="48" width="18" height="30" rx="7" fill="#ffe599"/>
-      <polygon points="22,92 58,92 40,114" fill="#e5b244" stroke="#ffe599" stroke-width="1.2"/>
-      <circle cx="40" cy="120" r="4.5" fill="#ffe599"/>
-    </svg>
+<header>
+  <div class="top">
+    <svg class="lan" viewBox="0 0 100 190" aria-hidden="true"><use href="#lantern"/></svg>
+    <h1><span>مسابقة القرآن الكريم</span><span>بصهرجت الكبرى</span></h1>
+    <svg class="lan b" viewBox="0 0 100 190" aria-hidden="true"><use href="#lantern"/></svg>
   </div>
-  <p class="ayah">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ﴾</p>
-  <div class="credits-row">
-    <div class="credit-box"><span>إشراف</span> <b>أ/ عمر حسن</b></div>
-    <div class="credit-box"><span>رعاية</span> <b>أ/ محمد عبد الستار</b></div>
-  </div>
+  <div class="ayah">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ﴾</div>
+  <div class="sp"><div>إشراف أ/ عمر حسن</div><div>رعاية أ/ محمد عبد الستار</div></div>
 </header>
 
-<section class="scene-card" aria-label="المشهد التفاعلي">
-  <div class="scene-head"><h2>أجواء المسابقة</h2><span class="scene-note">اضغط على المدفع أو الزر لإشعال الفتيل وإطلاق القذيفة والشرر</span></div>
-  <div class="canvas-box"><canvas id="sky"></canvas></div>
-  <div class="cannon-bar"><button class="cannon-button" id="fire" type="button">ضرب المدفع</button></div>
-</section>
+<main>
+  <section class="card" aria-labelledby="t1">
+    <h2 id="t1">أجواء المسابقة</h2>
+    <canvas id="scene" tabindex="0" role="img" aria-label="مشهد المدفع، اضغط لإطلاقه"></canvas>
+    <div class="c"><button type="button" class="btn" id="fireBtn">ضرب المدفع 💥</button></div>
+  </section>
 
-<div class="grid">
-<section class="form-card">
-  <div id="successBanner" class="success-banner">تم التسجيل بنجاح. بارك الله فيك، وهذا إيصال التسجيل الخاص بك.</div>
-  <h2 class="section-title">نموذج التسجيل</h2><p class="lead">املأ البيانات بدقة، ثم اضغط على زر التسجيل.</p>
-  <form id="registrationForm" novalidate>
-    <div class="form-grid">
-      <div class="field full"><label for="name">الاسم كاملاً *</label><input id="name" name="name" required autocomplete="name" placeholder="اكتب الاسم رباعياً"></div>
-      <div class="field"><label for="age">السن *</label><input id="age" name="age" required type="number" min="3" max="100" inputmode="numeric" placeholder="مثال: 12"></div>
-      <div class="field"><label for="phone">رقم الهاتف المصري *</label><input id="phone" name="phone" required inputmode="numeric" maxlength="11" placeholder="01012345678"></div>
-      <div class="field full"><label for="branch">فرع المسابقة *</label><select id="branch" name="branch" required><option value="">اختر الفرع</option><option>القرآن كاملاً</option><option>نصف القرآن</option><option>10 أجزاء</option><option>ربع القرآن</option><option>6 أجزاء</option><option>5 أجزاء</option><option>3 أجزاء</option><option>جزء عم</option></select></div>
+  <section class="card" aria-labelledby="t2">
+    <h2 id="t2">التسجيل في المسابقة</h2>
+    <form id="form" novalidate autocomplete="off">
+      <label for="name">الاسم كاملاً</label>
+      <input id="name" type="text" maxlength="80" placeholder="مثال: أحمد محمد علي" autocomplete="name">
+      <div class="fe" id="e-name"></div>
+
+      <label for="age">السن (من 3 إلى 100)</label>
+      <input id="age" type="text" inputmode="numeric" maxlength="3" placeholder="مثال: 12">
+      <div class="fe" id="e-age"></div>
+
+      <label for="phone">رقم الهاتف</label>
+      <input id="phone" type="tel" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" autocomplete="tel">
+      <div class="fe" id="e-phone"></div>
+
+      <label for="branch">فرع المسابقة</label>
+      <select id="branch">
+        <option value="">اختر الفرع</option>
+        <option>القرآن كاملاً</option>
+        <option>نصف القرآن</option>
+        <option>10 أجزاء</option>
+        <option>ربع القرآن</option>
+        <option>6 أجزاء</option>
+        <option>5 أجزاء</option>
+        <option>3 أجزاء</option>
+        <option>جزء عم</option>
+      </select>
+      <div class="fe" id="e-branch"></div>
+
+      <div class="c"><button type="submit" class="btn g" id="sub">تسجيل المتسابق</button></div>
+      <div id="msg" role="alert"></div>
+    </form>
+  </section>
+</main>
+
+<section id="rec" aria-label="إيصال التسجيل">
+  <div class="paper">
+    <h2>مسابقة القرآن الكريم بصهرجت الكبرى</h2>
+    <div class="sub">إيصال تسجيل وتقييم متسابق</div>
+    <table class="info">
+      <tr><td>رقم التسجيل</td><td id="r-serial">—</td></tr>
+      <tr><td>الاسم</td><td id="r-name"></td></tr>
+      <tr><td>السن</td><td id="r-age"></td></tr>
+      <tr><td>رقم الهاتف</td><td id="r-phone"></td></tr>
+      <tr><td>الفرع</td><td id="r-branch"></td></tr>
+      <tr><td>تاريخ التسجيل</td><td id="r-date"></td></tr>
+    </table>
+    <div style="overflow-x:auto">
+    <table class="ev">
+      <thead><tr><th>بند التقييم</th><th>الدرجة العظمى</th><th>درجة المتسابق</th></tr></thead>
+      <tbody>
+        <tr><td>جودة الحفظ والضبط</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" inputmode="decimal" aria-label="جودة الحفظ والضبط"></td></tr>
+        <tr><td>أحكام التجويد والتلاوة</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" inputmode="decimal" aria-label="أحكام التجويد والتلاوة"></td></tr>
+        <tr><td>حسن الأداء والخشوع</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" inputmode="decimal" aria-label="حسن الأداء والخشوع"></td></tr>
+        <tr><td>سلامة النطق والمخارج</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" inputmode="decimal" aria-label="سلامة النطق والمخارج"></td></tr>
+      </tbody>
+      <tfoot><tr><td>المجموع الكلي</td><td>100</td><td id="tot">0</td></tr></tfoot>
+    </table>
     </div>
-    <div class="hint">يجب أن يتكون الرقم من 11 رقماً ويبدأ بـ 010 أو 011 أو 012 أو 015، ولا يُسمح بتكرار الاسم.</div>
-    <button class="submit" id="submitBtn" type="submit">تسجيل الاشتراك وإصدار الإيصال</button>
-    <div id="status" class="status" role="status"></div>
-  </form>
-</section>
-
-<aside class="receipt-card">
-  <h2>إيصال التسجيل وتقييم المقيم</h2>
-  <p>يظهر الإيصال بعد نجاح التسجيل، ويحتوي على خانات تقييم فارغة للمقيم.</p>
-  <div id="receipt" class="receipt">
-    <div class="receipt-head"><h3>مسابقة القرآن الكريم بصهرجت الكبرى</h3><div>إيصال تسجيل واستمارة تقييم متسابق</div></div>
-    <div class="receipt-row"><span>رقم التسجيل</span><strong id="rNumber">—</strong></div>
-    <div class="receipt-row"><span>تاريخ التسجيل</span><strong id="rDate">—</strong></div>
-    <div class="receipt-row"><span>الاسم</span><strong id="rName">—</strong></div>
-    <div class="receipt-row"><span>السن</span><strong id="rAge">—</strong></div>
-    <div class="receipt-row"><span>الفرع</span><strong id="rBranch">—</strong></div>
-    <div class="receipt-row"><span>رقم الهاتف</span><strong id="rPhone">—</strong></div>
-
-    <div class="eval-box">
-      <div class="eval-title">تقييم لجنة التحكيم / المقيم</div>
-      <table class="eval-table">
-        <thead>
-          <tr>
-            <th>بند التقييم</th>
-            <th>الدرجة</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>جودة الحفظ والضبط</td>
-            <td><input type="text" class="score-input" aria-label="جودة الحفظ والضبط"></td>
-          </tr>
-          <tr>
-            <td>أحكام التجويد والتلاوة</td>
-            <td><input type="text" class="score-input" aria-label="أحكام التجويد والتلاوة"></td>
-          </tr>
-          <tr>
-            <td>حسن الأداء والخشوع</td>
-            <td><input type="text" class="score-input" aria-label="حسن الأداء والخشوع"></td>
-          </tr>
-          <tr>
-            <td>سلامة النطق والمخارج</td>
-            <td><input type="text" class="score-input" aria-label="سلامة النطق والمخارج"></td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="eval-total">
-        <span>المجموع الكلي:</span>
-        <span id="evalSum">—</span>
-      </div>
-      <div class="eval-notes">
-        <label for="examinerNotes">ملاحظات المقيم:</label>
-        <textarea id="examinerNotes" placeholder="اكتب ملاحظات المقيم هنا..."></textarea>
-      </div>
-    </div>
-
-    <div class="receipt-actions">
-      <button type="button" id="printReceipt">طباعة الإيصال والتقييم</button>
-      <button type="button" id="hideReceipt">إخفاء الإيصال</button>
+    <label for="notes" style="color:#0f5c3b">ملاحظات المقيم</label>
+    <textarea id="notes" placeholder="اكتب الملاحظات هنا"></textarea>
+    <div class="acts">
+      <button type="button" class="btn g" id="printBtn">طباعة الإيصال 🖨️</button>
+      <button type="button" class="btn" id="hideBtn">إخفاء الإيصال</button>
     </div>
   </div>
-</aside>
-</div>
+</section>
 
-<footer class="footer">مسابقة القرآن الكريم بصهرجت الكبرى — نسأل الله أن يجعل القرآن ربيع القلوب</footer>
-</main>
-<div id="toast" class="toast"></div>
+<footer>تقبّل الله منا ومنكم صالح الأعمال</footer>
 
 <script>
-const SPREADSHEET_ID = '1gR8vY2V7z6wxdzmioTaHzRJd59RRNa8tuAoXCLnZJFE';
-const SHEET_NAME = 'الورقة 1';
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKm7_shRUcX6A0QiwFHdPlF3oX9FVXO6CtKV7NyAaIDKRe6eSWy-ulJixWv9s710c/exec';
-const REGISTERED_NAMES_KEY = 'sahrajt_registered_names_v1';
+(function(){
+'use strict';
+var API_URL='https://script.google.com/macros/s/AKfycbwKm7_shRUcX6A0QiwFHdPlF3oX9FVXO6CtKV7NyAaIDKRe6eSWy-ulJixWv9s710c/exec';
+var SHEET_ID='1gR8vY2V7z6wxdzmioTaHzRJd59RRNa8tuAoXCLnZJFE';
+var SHEET_NAME='الورقة 1';
+var STORE='qs_names_v1';
+function $(s){return document.querySelector(s);}
+function rnd(a,b){return a+Math.random()*(b-a);}
 
-const $ = s => document.querySelector(s);
-const $$ = s => Array.from(document.querySelectorAll(s));
-const arabicDigits = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶٧٨٩'.indexOf(d));
-const today = () => new Intl.DateTimeFormat('ar-EG',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-
-function normalizeName(str){
-  return str
-    .trim()
-    .replace(/\s+/g, ' ')
-    .replace(/[أإآا]/g, 'ا')
-    .replace(/ى/g, 'ي')
-    .replace(/ة/g, 'ه')
-    .replace(/[ً-ٰٟ]/g, '')
-    .toLowerCase();
+/* ---------- crescent sprite ---------- */
+function sprite(r){
+  var s=document.createElement('canvas');s.width=s.height=r*2+6;
+  var g=s.getContext('2d');
+  g.fillStyle='#f5d77a';g.beginPath();g.arc(r+3,r+3,r,0,7);g.fill();
+  g.globalCompositeOperation='destination-out';
+  g.beginPath();g.arc(r+3+r*.42,r+3-r*.12,r*.85,0,7);g.fill();
+  return s;
 }
 
-function getSavedNames(){
+/* ---------- page background ---------- */
+(function(){
+  var c=$('#bg'),x=c.getContext('2d'),W=0,H=0,stars=[],moons=[],sp=sprite(30);
+  function rs(){
+    var d=window.devicePixelRatio||1;W=window.innerWidth;H=window.innerHeight;
+    c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  }
+  rs();window.addEventListener('resize',rs);
+  for(var i=0;i<130;i++)stars.push({x:Math.random(),y:Math.random(),r:rnd(.4,1.6),p:rnd(0,6),s:rnd(.8,2.4)});
+  for(i=0;i<7;i++)moons.push({x:Math.random(),y:Math.random(),s:rnd(.25,.6),p:rnd(0,6),v:rnd(.15,.4)});
+  function loop(t){
+    t/=1000;x.clearRect(0,0,W,H);
+    stars.forEach(function(s){
+      x.globalAlpha=.35+.65*Math.abs(Math.sin(t*s.s+s.p));
+      x.fillStyle='#fff7d6';x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill();
+    });
+    moons.forEach(function(m){
+      var px=m.x*W+Math.sin(t*m.v+m.p)*20,py=m.y*H+Math.cos(t*m.v+m.p)*14,sz=sp.width*m.s;
+      x.globalAlpha=.28+.2*Math.sin(t+m.p);
+      x.save();x.translate(px,py);x.rotate(Math.sin(t*m.v+m.p)*.5);
+      x.drawImage(sp,-sz/2,-sz/2,sz,sz);x.restore();
+    });
+    x.globalAlpha=1;requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- sound ---------- */
+var AC=null;
+function boom(big){
   try{
-    const raw = localStorage.getItem(REGISTERED_NAMES_KEY);
-    return raw ? JSON.parse(raw) : [];
-  }catch(_){
-    return [];
+    var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    if(!AC)AC=new A();if(AC.state==='suspended')AC.resume();
+    var n=AC.sampleRate*(big?1.1:.6),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
+    for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+    var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+    f.type='lowpass';f.frequency.value=big?500:320;g.gain.value=big?.9:.7;
+    s.buffer=b;s.connect(f);f.connect(g);g.connect(AC.destination);s.start();
+  }catch(e){}
+}
+
+/* ---------- cannon scene ---------- */
+(function(){
+  var c=$('#scene'),x=c.getContext('2d'),btn=$('#fireBtn'),W=300,H=240;
+  var state='idle',t0=0,tb=0,shell=null,parts=[],ring=null,flashE=0,flashM=0,shake=0,recoil=0,last=0;
+  var stars=[],moon=sprite(16),cols=['#ffd54a','#ff7043','#4cd964','#ffffff','#ff4081','#40c4ff','#b388ff'];
+  for(var i=0;i<60;i++)stars.push({x:Math.random(),y:Math.random()*.75,r:rnd(.4,1.5),p:rnd(0,6)});
+  function rs(){
+    var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
+    W=r.width||300;H=r.height||240;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
   }
-}
-
-function saveRegisteredName(name){
-  const norm = normalizeName(name);
-  const list = getSavedNames();
-  if(!list.includes(norm)){
-    list.push(norm);
-    try{ localStorage.setItem(REGISTERED_NAMES_KEY, JSON.stringify(list)); }catch(_){}
+  rs();window.addEventListener('resize',rs);
+  function geo(){
+    var L=Math.min(W*.34,150),gy=H*.9,r=L*.26;
+    return {L:L,gy:gy,r:r,px:W*.27,py:gy-r*1.05-L*.06,a:-.42};
   }
-}
-
-function isDuplicateName(name){
-  return getSavedNames().includes(normalizeName(name));
-}
-
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500)}
-
-/* خلفية السماء: أهلة ونجوم خماسية متساقطة */
-const bgCanvas = $('#bgSky');
-const bgCtx = bgCanvas.getContext('2d');
-let bw = 0, bh = 0, bgItems = [];
-
-function initBgSky(){
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  bw = window.innerWidth;
-  bh = window.innerHeight;
-  bgCanvas.width = Math.round(bw * dpr);
-  bgCanvas.height = Math.round(bh * dpr);
-  bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  if(bgItems.length === 0){
-    bgItems = Array.from({length: 34}, (_, i) => ({
-      kind: i % 3 === 0 ? 'crescent' : 'star',
-      x: Math.random() * bw,
-      y: Math.random() * bh,
-      size: i % 3 === 0 ? 11 + Math.random() * 8 : 6 + Math.random() * 6,
-      speedY: 0.35 + Math.random() * 0.65,
-      driftX: (Math.random() - 0.5) * 0.4,
-      rot: Math.random() * Math.PI * 2,
-      rotSpeed: (Math.random() - 0.5) * 0.015,
-      alpha: 0.32 + Math.random() * 0.45
-    }));
+  function fuseQ(g,p){ /* local coords quadratic bezier */
+    var L=g.L,p0=[-.36*L,-.14*L],p1=[-.42*L,-.34*L],p2=[-.6*L,-.3*L],q=1-p;
+    return [q*q*p0[0]+2*q*p*p1[0]+p*p*p2[0],q*q*p0[1]+2*q*p*p1[1]+p*p*p2[1]];
   }
-}
-
-function drawFivePointStar(ctx, x, y, outerR, rot, color, alpha){
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  const innerR = outerR * 0.45;
-  for(let i = 0; i < 10; i++){
-    const r = i % 2 === 0 ? outerR : innerR;
-    const a = (Math.PI * i) / 5 - Math.PI / 2;
-    const px = Math.cos(a) * r;
-    const py = Math.sin(a) * r;
-    if(i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
+  function toWorld(g,l){var co=Math.cos(g.a),si=Math.sin(g.a);return [g.px+l[0]*co-l[1]*si,g.py+l[0]*si+l[1]*co];}
+  function add(px,py,vx,vy,life,col,r,grav){parts.push({x:px,y:py,vx:vx,vy:vy,l:life,m:life,c:col,r:r,g:grav});}
+  function start(){
+    if(state!=='idle')return;
+    state='fuse';t0=performance.now();btn.disabled=true;btn.textContent='الفتيل مشتعل… 🔥';
   }
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
-function drawFallingCrescent(ctx, x, y, r, rot, color, alpha){
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(0, 0, r, -Math.PI * 0.65, Math.PI * 0.65, false);
-  ctx.arc(r * 0.45, -r * 0.12, r * 0.78, Math.PI * 0.58, -Math.PI * 0.58, true);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
-function drawEightPointStar(ctx, x, y, r, rot, color, alpha){
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.globalAlpha = alpha;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1.6;
-  for(let k = 0; k < 2; k++){
-    ctx.save();
-    ctx.rotate((Math.PI * k) / 4);
-    ctx.strokeRect(-r * 0.65, -r * 0.65, r * 1.3, r * 1.3);
-    ctx.restore();
+  function launch(g){
+    var co=Math.cos(g.a),si=Math.sin(g.a),mx=g.px+co*.62*g.L,my=g.py+si*.62*g.L;
+    shell={x:mx,y:my,vx:W*.38,vy:-H*.75,t:0};state='fired';
+    flashM=1;shake=7;recoil=.12*g.L;boom(false);btn.textContent='انطلقت القذيفة…';
+    for(var i=0;i<26;i++)add(mx,my,rnd(40,200),rnd(-90,30),rnd(.5,1.1),'#c9c9c9',rnd(3,8),-20);
+    for(i=0;i<20;i++)add(mx,my,rnd(60,260),rnd(-120,40),rnd(.2,.5),'#ffb938',rnd(1.5,3),60);
   }
-  ctx.restore();
-}
-
-function loopBgSky(){
-  if(bgCanvas.width !== Math.round(window.innerWidth * Math.min(window.devicePixelRatio || 1, 2)) ||
-     bgCanvas.height !== Math.round(window.innerHeight * Math.min(window.devicePixelRatio || 1, 2))){
-    initBgSky();
-  }
-  bgCtx.clearRect(0, 0, bw, bh);
-  for(const item of bgItems){
-    item.y += item.speedY;
-    item.x += item.driftX;
-    item.rot += item.rotSpeed;
-    if(item.y > bh + 30){ item.y = -30; item.x = Math.random() * bw; }
-    if(item.x < -30) item.x = bw + 30;
-    if(item.x > bw + 30) item.x = -30;
-
-    if(item.kind === 'crescent'){
-      drawFallingCrescent(bgCtx, item.x, item.y, item.size, item.rot, '#ffe599', item.alpha);
-    }else{
-      drawFivePointStar(bgCtx, item.x, item.y, item.size, item.rot, '#e5b244', item.alpha);
+  function explode(){
+    var n=170,k=W/600+.4;
+    for(var i=0;i<n;i++){
+      var a=Math.random()*6.283,v=rnd(40,280)*k;
+      add(shell.x,shell.y,Math.cos(a)*v,Math.sin(a)*v,rnd(.9,2),cols[i%cols.length],rnd(1.5,3.6),130);
     }
+    ring={x:shell.x,y:shell.y,r:4,max:W*.22,a:1};
+    flashE=1;shake=12;boom(true);shell=null;state='boom';tb=performance.now();
+    btn.textContent='الله أكبر! 🎆';
   }
-  requestAnimationFrame(loopBgSky);
-}
-initBgSky();
-addEventListener('resize', initBgSky);
-requestAnimationFrame(loopBgSky);
-
-/* مشهد المدفع: نجوم متساقطة وأشكال جميلة خلف المدفع + فتيل يولع من الخلف + انفجار ضخم */
-const canvas=$('#sky'),ctx=canvas.getContext('2d');
-let W=0,H=0,stageFallingStars=[],stageOrnaments=[],lanterns=[],particles=[],blasts=[],shells=[],recoil=0,flash=0,fuseTimer=0;
-
-function resize(){
-  const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1;
-  W=Math.max(280,r.width);H=Math.max(200,r.height);
-  canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-  stageFallingStars=Array.from({length:30},(_,i)=>({
-    x:Math.random()*W,
-    y:Math.random()*H*0.85,
-    r:4+Math.random()*5,
-    vy:0.45+Math.random()*0.85,
-    vx:(Math.random()-0.5)*0.45,
-    rot:Math.random()*Math.PI*2,
-    vRot:(Math.random()-0.5)*0.03,
-    kind:i%2===0?'star':'crescent'
-  }));
-  stageOrnaments=Array.from({length:12},(_,i)=>({
-    x:(i+0.5)*W/12,
-    y:34+(i%3)*44,
-    r:9+(i%3)*4,
-    phase:i*0.7
-  }));
-  lanterns=Array.from({length:7},(_,i)=>({x:(i+.5)*W/7+Math.random()*18-9,y:20+Math.random()*110,s:Math.random()*.6+.5,v:Mat
+  function frame(now){
+    var dt=Math.min((now-last)/1000,.05);last=now;
+    var g=geo(),co=Math.cos(g.a),si=Math.sin(g.a),t=now/1000;
+    x.save();x.clearRect(0,0,W,H);
+    var gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#030c09');gr.addColorStop(1,'#0e3023');
+    x.fillStyle=gr;x.fillRect(0,0,W,H);
+    stars.forEach(function(s){
+      x.globalAlpha=.3+.7*Math.abs(Math.sin(t*1.5+s.p));x.fillStyle='#fff7d6';
+      x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill();
+    });
+    x.globalAlpha=.9;
+    [[.12,.2,1],[.78,.16,.7],[.55,.38,.45]].forEach(function(m,i){
+      var sz=moon.width*m[2],bob=Math.sin(t*.8+i*2)*5;
+      x.drawImage(moon,m[0]*W-sz/2,m[1]*H-sz/2+bob,sz,sz);
+    });
+    x.globalAlpha=1;
+    if(shake>0){x.translate(rnd(-shake,shake),rnd(-shake,shake));shake=Math.max(0,shake-dt*40);}
+    /* ground */
+    x.fillStyle='#0a1f16';x.fillRect(0,g.gy,W,H-g.gy);
+    x.fillStyle='#e2b94a';x.fillRect(0,g.gy,W,2);
+    /* state logic */
+    var prog=0;
+    if(state==='fuse'){
+      prog=Math.min((now-t0)/1800,1);
+      var tip=toWorld(g,fuseQ(g,1-prog));
+      for(var i=0;i<2;i++)add(tip[0],tip[1],rnd(-50,50),rnd(-90,-10),rnd(.25,.6),Math.random()<.5?'#ffd54a':'#ff7043',rnd(1,2.4),160);
+      if(prog>=1)launch(g);
+    }
+    if(state==='fired'&&shell){
+      shell.t+=dt;shell.vy+=H*1.2*dt;shell.x+=shell.vx*dt;shell.y+=shell.vy*dt;
+      add(shell.x,shell.y,rnd(-20,20),rnd(-20,20),rnd(.3,.6),'#ff9d1c',rnd(1.5,3),0);
+      if(shell.t>.9)explode();
+    }
+    if(state==='boom'&&now-tb>2600){state='idle';btn.disabled=false;btn.textContent='ضرب المدفع 💥';}
+    if(recoil>0)recoil=Math.max(0,recoil-g.L*.25*dt);
+    /* carriage + cannon */
+    x.save();x.translate(-recoil*co,-recoil*si);
+    x.fillStyle='#5b3a1a';x.strokeStyle='#e2b94a';x.lineWidth=2;
+    x.beginPath();x.rect(g.px-.4*g.L,g.py+.03*g.L,.8*g.L,.14*g.L);x.fill();x.stroke();
+    x.save();x.translate(g.px,g.py);x.rotate(g.a);
+    var L=g.L,bg=x.createLinearGradient(0,-.14*L,0,.14*L);
+    bg.addColorStop(0,'#5a5a5a');bg.addColorStop(.5,'#2a2a2a');bg.addColorStop(1,'#0e0e0e');
+    x.fillStyle=bg;x.beginPath();
+    x.moveTo(-.4*L,-.14*L);x.lineTo(.62*L,-.105*L);x.lineTo(.62*L,.105*L);x.lineTo(-.4*L,.14*L);x.closePath();x.fill();
+    x.fillStyle='#e2b94a';
+    [[-.1,.133],[.3,.12],[.58,.108]].forEach(function(r){x.fillRect(r[0]*L,-r[1]*L,.045*L,2*r[1]*L);});
+    x.beginPath();x.arc(-.44*L,0,.075*L,0,7);x.fill();
+    /* fuse */
+    if(state!=='boom'&&state!=='fired'){
+      var pf=state==='fuse'?1-prog:1;
+      x.strokeStyle='#d9c79a';x.lineWidth=Math.max(2,L*.022);x.lineCap='round';
+      x.beginPath();var q=fuseQ(g,0);x.moveTo(q[0],q[1]);
+      for(var k=1;k<=14;k++){q=fuseQ(g,pf*k/14);x.lineTo(q[0],q[1]);}
+      x.stroke();
+      if(state==='fuse'){
+        q=fuseQ(g,pf);var sg=x.createRadialGradient(q[0],q[1],0,q[0],q[1],L*.09);
+        sg.addColorStop(0,'#fff');sg.addColorStop(.4,'#ffd54a');sg.addColorStop(1,'rgba(255,100,0,0)');
+        x.fillStyle=sg;x.beginPath();x.arc(q[0],q[1],L*.09,0,7);x.fill();
+      }
+    }
+    x.restore();x.restore();
+    /* wheel */
+    var wy=g.gy-g.r;
+    x.fillStyle='#3a2410';x.strokeStyle='#e2b94a';x.lineWidth=3;
+    x.beginPath();x.arc(g.px,wy,g.r,0,7);x.fill();x.stroke();
+    x.lineWidth=2;
+    for(i=0;i<8;i++){var aa=i*.7854+t*0;x.beginPath();x.moveTo(g.px,wy);x.lineTo(g.px+Math.cos(aa)*g.r,wy+Math.sin(aa)*g.r);x.stroke();}
+    x.fillStyle='#e2b94a';x.beginPath();x.arc(g.px,wy,g.r*.2,0,7);x.fill();
+    /* shell */
+    if(shell){
+      x.fillStyle='#111';x.strokeStyle='#ffb938';x.lineWidth=2;
+      x.beginPath();x.arc(shell.x,shell.y,Math.max(4,g.L*.05),0,7);x.fill();x.stroke();
+    }
+    /* particles */
+    x.globalCompositeOperation='lighter';
+    for(i=parts.length-1;i>=0;i--){
+      var p=parts[i];p.l-=dt;if(p.l<=0){parts.splice(i,1);continue;}
+      p.vy+=p.g*dt;p.vx*=.992;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      x.globalAlpha=Math.max(0,p.l/p.m);x.fillStyle=p.c;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+    }
+    if(ring){
+      ring.r+=(ring.max-ring.r)*Math.min(1,dt*5)+dt*20;ring.a-=dt*1.2;
+      if(ring.
