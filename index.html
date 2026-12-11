@@ -3,370 +3,249 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06120e">
+<meta name="theme-color" content="#070b24">
 <title>مسابقة القرآن الكريم بصهرجت الكبرى</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri+Quran&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="صفحة تسجيل لمسابقة قرآن في رمضان بتصميم ليلي بنجوم وهلال وفوانيس ملونة. فيها عداد تنازلي لرمضان ومدفع رمضان تفاعلي وموسيقى رمضانية ونموذج تسجيل مع إيصال تقييم قابل للطباعة.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#06120e;--bg2:#0b2219;--gold:#e2b94a;--gold2:#f6df8e;--green:#1f9a63;--green2:#0f5c3b;--ink:#f3ecd2;--err:#ff8a80}
+:root{--n:#070b24;--n2:#101a52;--g:#f4c542;--g2:#ffe9a6;--e:#16c081;--e2:#0b6b4a;--ink:#f6f0da;--err:#ff8f8f}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at top,#0d3324 0,var(--bg) 60%) fixed;line-height:1.7;overflow-x:hidden}
+body{margin:0;min-height:100vh;font-family:'Cairo',Tahoma,sans-serif;color:var(--ink);background:linear-gradient(#070b24,#0c1647 55%,#0a2a3a) fixed;line-height:1.7;overflow-x:hidden}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 header,main,footer,#rec{position:relative;z-index:1}
-header{text-align:center;padding:22px 12px 8px}
-.top{display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,3vw,30px)}
-.lan{width:clamp(64px,17vw,130px);flex:none;transform-origin:50% 0;animation:sw 3.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(255,190,60,.55))}
-.lan.b{animation-delay:-1.7s}
-@keyframes sw{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
-h1{margin:0;font-family:'Aref Ruqaa','Amiri',serif;font-weight:700;line-height:1.35;font-size:clamp(34px,9vw,76px);background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#b98a21);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 30px rgba(226,185,74,.25);padding:14px 4px 0}
+header{text-align:center;padding:0 10px 10px;overflow:hidden}
+.ln{position:absolute;top:0;width:clamp(78px,20vw,150px);transform-origin:50% 0;animation:sw 3.6s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,170,40,.6));z-index:2}
+.ln.l{left:1.5%}.ln.r{right:1.5%;animation-delay:-1.8s}
+.ln.s{width:clamp(44px,11vw,84px);top:0;left:21%;animation-duration:2.9s;animation-delay:-.9s}
+.ln.s2{left:auto;right:21%;animation-delay:-2.2s}
+@keyframes sw{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.glow{animation:fl 2.2s ease-in-out infinite alternate}
+@keyframes fl{from{opacity:.75}to{opacity:1}}
+.hero{padding:clamp(64px,13vw,100px) clamp(60px,18vw,170px) 0}
+.moon{width:clamp(70px,16vw,110px);margin:0 auto -6px;display:block;filter:drop-shadow(0 0 18px rgba(255,220,120,.8));animation:fl 3s ease-in-out infinite alternate}
+h1{margin:0;font-family:'Cairo',Tahoma,sans-serif;font-weight:900;line-height:1.5;font-size:clamp(28px,7.8vw,66px);background:linear-gradient(#fff3bd,#f4c542 55%,#c58a14);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
 h1 span{display:block}
-.ayah{font-family:'Amiri Quran','Amiri',serif;font-size:clamp(20px,5vw,32px);color:var(--gold2);margin:14px auto 18px;max-width:760px;line-height:2;padding:0 8px}
-.sp{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto}
-.sp div{border:2px solid var(--gold);border-radius:14px;padding:10px 6px;font-weight:700;font-size:clamp(14px,3.6vw,20px);color:#2a1d00;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#c99a2e);box-shadow:0 4px 18px rgba(226,185,74,.3),inset 0 0 0 3px rgba(255,255,255,.25)}
-main{max-width:760px;margin:0 auto;padding:18px 14px 30px}
-.card{background:rgba(8,32,23,.82);border:1px solid rgba(226,185,74,.45);border-radius:18px;padding:18px;margin-top:20px;box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(3px)}
-h2{margin:0 0 12px;font-family:'Aref Ruqaa','Amiri',serif;color:var(--gold);font-size:clamp(24px,6vw,34px);text-align:center}
-#scene{display:block;width:100%;height:clamp(230px,55vw,320px);border-radius:14px;border:1px solid rgba(226,185,74,.4);cursor:pointer;touch-action:manipulation;background:#04100c}
-.btn{font-family:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:12px 22px;cursor:pointer;color:#2a1d00;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 4px 14px rgba(226,185,74,.35);transition:transform .15s,opacity .2s}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.g{color:#fff;background:linear-gradient(135deg,var(--green),var(--green2))}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,#scene:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.ayah{font-family:'Amiri Quran',serif;font-size:clamp(19px,4.8vw,30px);color:var(--g2);margin:10px auto 16px;max-width:720px;line-height:2}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:0 auto}
+.sp div{border-radius:14px;padding:9px 6px;font-weight:800;font-size:clamp(13px,3.5vw,19px);color:#2c1d00;background:linear-gradient(135deg,var(--g2),var(--g) 60%,#d49a22);border:2px solid #fff3c0;box-shadow:0 0 0 3px rgba(244,197,66,.35),0 6px 20px rgba(244,197,66,.3)}
+main{max-width:780px;margin:0 auto;padding:6px 14px 24px}
+.card{background:rgba(10,18,62,.78);border:1px solid rgba(244,197,66,.5);border-radius:20px;padding:18px;margin-top:20px;box-shadow:0 10px 36px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+h2{margin:0 0 12px;font-family:'Cairo',Tahoma,sans-serif;font-weight:800;color:var(--g);font-size:clamp(24px,6vw,34px);text-align:center}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cd div{background:linear-gradient(#16c081,#0b6b4a);border-radius:14px;padding:10px 2px;border:1px solid var(--g)}
+.cd b{display:block;font-size:clamp(24px,7vw,40px);font-family:'Cairo',sans-serif;font-weight:800;color:#fff;line-height:1.2}
+.cd small{color:var(--g2);font-weight:600}
+.note{text-align:center;color:#b9c3ee;font-size:13px;margin-top:8px}
+#scene{display:block;width:100%;height:clamp(240px,58vw,330px);border-radius:14px;border:1px solid rgba(244,197,66,.45);cursor:pointer;touch-action:manipulation;background:#050a22}
+.btn{font-family:inherit;font-weight:700;font-size:17px;border:0;border-radius:12px;padding:12px 24px;cursor:pointer;color:#2c1d00;background:linear-gradient(135deg,var(--g2),var(--g));box-shadow:0 4px 16px rgba(244,197,66,.4);transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.g{color:#fff;background:linear-gradient(135deg,var(--e),var(--e2))}
+:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
 .c{text-align:center;margin-top:12px}
-label{display:block;font-weight:600;margin:12px 0 4px;color:var(--gold2)}
-input,select,textarea{width:100%;font-family:inherit;font-size:17px;color:var(--ink);background:#0a2a1f;border:1.5px solid rgba(226,185,74,.5);border-radius:10px;padding:11px 12px}
-select option{background:#0a2a1f;color:var(--ink)}
+label{display:block;font-weight:700;margin:12px 0 4px;color:var(--g2)}
+input,select,textarea{width:100%;font-family:inherit;font-size:17px;color:var(--ink);background:#0b1450;border:1.5px solid rgba(244,197,66,.55);border-radius:10px;padding:11px 12px}
+select option{background:#0b1450}
 .fe{color:var(--err);font-size:14px;min-height:20px}
 #msg{display:none;margin-top:12px;padding:12px;border-radius:10px;font-weight:600;text-align:center}
 #msg.err{display:block;background:rgba(255,80,60,.14);border:1px solid var(--err);color:var(--err)}
-#msg.ok{display:block;background:rgba(31,154,99,.18);border:1px solid var(--green);color:#9ff0c6}
-#rec{max-width:760px;margin:0 auto;padding:0 14px 30px;display:none}
-#rec.show{display:block}
+#msg.ok{display:block;background:rgba(22,192,129,.18);border:1px solid var(--e);color:#a6f5d2}
+#rec{max-width:780px;margin:0 auto;padding:0 14px 26px;display:none}#rec.show{display:block}
 .paper{background:#fffdf4;color:#14281e;border:3px double #b98a21;border-radius:14px;padding:20px}
-.paper h2{color:#0f5c3b;margin-bottom:4px}
+.paper h2{color:#0b6b4a;margin-bottom:2px}
 .paper .sub{text-align:center;color:#7a5a10;font-weight:700;margin-bottom:10px}
-.info{width:100%;border-collapse:collapse;margin:8px 0 14px}
-.info td{border:1px solid #c9b46a;padding:7px 10px}
-.info td:first-child{background:#f3ead0;font-weight:700;width:34%}
-.ev{width:100%;border-collapse:collapse;text-align:center}
-.ev th,.ev td{border:1px solid #8a7a3a;padding:8px}
-.ev th{background:#0f5c3b;color:#fff}
+.info,.ev{width:100%;border-collapse:collapse}.info{margin:8px 0 14px}
+.info td{border:1px solid #c9b46a;padding:7px 10px}.info td:first-child{background:#f3ead0;font-weight:700;width:34%}
+.ev{text-align:center}.ev th,.ev td{border:1px solid #8a7a3a;padding:8px}.ev th{background:#0b6b4a;color:#fff}
 .ev td:first-child{text-align:right;font-weight:700}
 .ev input{background:#fff;color:#000;border:1px solid #777;text-align:center;padding:6px;font-size:16px;max-width:100px}
-.ev tfoot td{background:#f3ead0;font-weight:700}
-#tot{font-size:20px;color:#0f5c3b}
-.paper textarea{background:#fff;color:#000;border:1px solid #777;min-height:80px;resize:vertical}
+.ev tfoot td{background:#f3ead0;font-weight:700}#tot{font-size:20px;color:#0b6b4a}
+.paper textarea{background:#fff;color:#000;border:1px solid #777;min-height:80px}
 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-footer{text-align:center;padding:10px 12px 28px;color:#b9c9b4;font-size:14px}
-@media (prefers-reduced-motion:reduce){.lan{animation-duration:8s}}
-@media print{
-body{background:#fff!important;color:#000}
-body>*:not(#rec){display:none!important}
-#rec{display:block!important;padding:0;max-width:none}
-.paper{border:2px solid #000;box-shadow:none}
-.acts{display:none!important}
-.ev input{border:none;max-width:none}
-.paper textarea{border:1px solid #000;min-height:90px}
-*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
+footer{text-align:center;padding:6px 12px 30px;color:#b9c3ee;font-size:14px}
+#snd{position:fixed;bottom:14px;left:14px;z-index:20;width:48px;height:48px;border-radius:50%;border:2px solid var(--g);background:rgba(10,18,62,.9);font-size:22px;cursor:pointer;color:var(--ink)}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;background:radial-gradient(circle at 50% 35%,#16276e,#070b24 70%);transition:opacity .6s}
+#splash.off{opacity:0;pointer-events:none}
+#splash h2{font-size:clamp(30px,8vw,52px);margin:0}
+@media (prefers-reduced-motion:reduce){.ln,.moon,.glow{animation-duration:9s}}
+@media print{body{background:#fff!important}body>*:not(#rec){display:none!important}#rec{display:block!important;padding:0;max-width:none}.paper{border:2px solid #000}.acts{display:none!important}.ev input{border:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<symbol id="lantern" viewBox="0 0 100 190">
-<line x1="50" y1="0" x2="50" y2="34" stroke="#e2b94a" stroke-width="3"/>
-<circle cx="50" cy="36" r="5" fill="none" stroke="#e2b94a" stroke-width="3"/>
-<path d="M36 52 Q50 36 64 52 Z" fill="#e2b94a"/>
-<rect x="34" y="52" width="32" height="7" rx="2" fill="#b98a21"/>
-<path d="M34 59 H66 L80 100 Q82 128 66 144 H34 Q18 128 20 100 Z" fill="#ffb938" stroke="#e2b94a" stroke-width="3"/>
-<path d="M34 59 H66 L80 100 Q82 128 66 144 H34 Q18 128 20 100 Z" fill="url(#lg)" opacity=".85"/>
-<path d="M50 59 V144 M35 59 Q28 100 34 144 M65 59 Q72 100 66 144" stroke="#7a4f00" stroke-width="2" fill="none"/>
-<path d="M50 80 L56 92 L50 104 L44 92 Z" fill="#fff6c8" opacity=".9"/>
-<rect x="32" y="144" width="36" height="7" rx="2" fill="#b98a21"/>
-<path d="M38 151 H62 L56 168 H44 Z" fill="#e2b94a"/>
-<circle cx="50" cy="176" r="5" fill="#1f9a63"/>
-<path d="M50 181 V190" stroke="#1f9a63" stroke-width="3"/>
-</symbol>
-<radialGradient id="lg" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff9d1c" stop-opacity="0"/></radialGradient>
-</defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="pr" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#ffd0cf"/><stop offset=".5" stop-color="#e53935"/><stop offset="1" stop-color="#7b0d0d"/></radialGradient>
+<radialGradient id="pa" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#ffb300"/><stop offset="1" stop-color="#a85a00"/></radialGradient>
+<radialGradient id="pg" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#c8ffe3"/><stop offset=".5" stop-color="#1fb86e"/><stop offset="1" stop-color="#0a5a34"/></radialGradient>
+<linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#8a5a00"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#a06a08"/></linearGradient>
+<symbol id="fan" viewBox="0 0 120 250">
+<line x1="60" y1="0" x2="60" y2="28" stroke="#ffe08a" stroke-width="3"/>
+<circle cx="60" cy="31" r="6" fill="url(#gd)"/>
+<path d="M60 36C66 52 90 56 94 72H26C30 56 54 52 60 36Z" fill="url(#gd)" stroke="#6b4300" stroke-width="1.5"/>
+<rect x="22" y="72" width="76" height="9" rx="3" fill="url(#gd)"/>
+<g class="glow"><path d="M26 81H50L47 152H15Z" fill="url(#pr)"/><path d="M50 81H70L72 152H47Z" fill="url(#pa)"/><path d="M70 81H94L105 152H72Z" fill="url(#pg)"/>
+<ellipse cx="60" cy="118" rx="14" ry="30" fill="#fff6c8" opacity=".55"/></g>
+<path d="M50 81L47 152M70 81L72 152M26 81L15 152M94 81L105 152" stroke="url(#gd)" stroke-width="4"/>
+<path d="M60 92l5 8-5 8-5-8z" fill="#fff" opacity=".7"/>
+<rect x="11" y="152" width="98" height="9" rx="3" fill="url(#gd)"/>
+<path d="M22 161H98L86 198H34Z" fill="url(#gd)" stroke="#6b4300" stroke-width="1.5"/>
+<path d="M40 170h40M44 182h32" stroke="#6b4300" stroke-width="2"/>
+<circle cx="60" cy="206" r="6" fill="url(#gd)"/>
+<path d="M60 212v28M52 212l-6 28M68 212l6 28" stroke="#ffe08a" stroke-width="2.5" stroke-linecap="round"/>
+</symbol></defs></svg>
+
+<button id="snd" aria-label="كتم أو تشغيل الصوت">🔊</button>
 
 <header>
-  <div class="top">
-    <svg class="lan" viewBox="0 0 100 190" aria-hidden="true"><use href="#lantern"/></svg>
+  <svg class="ln l" viewBox="0 0 120 250" aria-hidden="true"><use href="#fan"/></svg>
+  <svg class="ln s" viewBox="0 0 120 250" aria-hidden="true"><use href="#fan"/></svg>
+  <svg class="ln s s2" viewBox="0 0 120 250" aria-hidden="true"><use href="#fan"/></svg>
+  <svg class="ln r" viewBox="0 0 120 250" aria-hidden="true"><use href="#fan"/></svg>
+  <div class="hero">
+    <svg class="moon" viewBox="0 0 120 120" aria-hidden="true"><path d="M80 12A48 48 0 1 0 108 80A38 38 0 1 1 80 12Z" fill="#ffe08a"/><path d="M96 20l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff"/></svg>
     <h1><span>مسابقة القرآن الكريم</span><span>بصهرجت الكبرى</span></h1>
-    <svg class="lan b" viewBox="0 0 100 190" aria-hidden="true"><use href="#lantern"/></svg>
+    <div class="ayah">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ﴾</div>
+    <div class="sp"><div>إشراف أ/ عمر حسن</div><div>رعاية أ/ محمد عبد الستار</div></div>
   </div>
-  <div class="ayah">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ﴾</div>
-  <div class="sp"><div>إشراف أ/ عمر حسن</div><div>رعاية أ/ محمد عبد الستار</div></div>
 </header>
 
 <main>
-  <section class="card" aria-labelledby="t1">
-    <h2 id="t1">أجواء المسابقة</h2>
-    <canvas id="scene" tabindex="0" role="img" aria-label="مشهد المدفع، اضغط لإطلاقه"></canvas>
-    <div class="c"><button type="button" class="btn" id="fireBtn">ضرب المدفع 💥</button></div>
-  </section>
+  <section class="card"><h2 id="cdt">المتبقي على رمضان</h2>
+    <div class="cd"><div><b id="d">0</b><small>يوم</small></div><div><b id="h">0</b><small>ساعة</small></div><div><b id="m">0</b><small>دقيقة</small></div><div><b id="s">0</b><small>ثانية</small></div></div>
+    <div class="note">الموعد تقريبي حسب الحسابات الفلكية (8 فبراير 2027) ويتأكد برؤية الهلال.</div></section>
 
-  <section class="card" aria-labelledby="t2">
-    <h2 id="t2">التسجيل في المسابقة</h2>
+  <section class="card"><h2>أجواء المسابقة</h2>
+    <canvas id="scene" tabindex="0" role="img" aria-label="مدفع رمضان، اضغط لإطلاقه"></canvas>
+    <div class="c"><button type="button" class="btn" id="fireBtn">ضرب المدفع 💥</button></div></section>
+
+  <section class="card"><h2>التسجيل في المسابقة</h2>
     <form id="form" novalidate autocomplete="off">
-      <label for="name">الاسم كاملاً</label>
-      <input id="name" type="text" maxlength="80" placeholder="مثال: أحمد محمد علي" autocomplete="name">
-      <div class="fe" id="e-name"></div>
-
-      <label for="age">السن (من 3 إلى 100)</label>
-      <input id="age" type="text" inputmode="numeric" maxlength="3" placeholder="مثال: 12">
-      <div class="fe" id="e-age"></div>
-
-      <label for="phone">رقم الهاتف</label>
-      <input id="phone" type="tel" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" autocomplete="tel">
-      <div class="fe" id="e-phone"></div>
-
+      <label for="name">الاسم كاملاً</label><input id="name" maxlength="80" placeholder="مثال: أحمد محمد علي" autocomplete="name"><div class="fe" id="e-name"></div>
+      <label for="age">السن (من 3 إلى 100)</label><input id="age" inputmode="numeric" maxlength="3" placeholder="مثال: 12"><div class="fe" id="e-age"></div>
+      <label for="phone">رقم الهاتف</label><input id="phone" type="tel" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX"><div class="fe" id="e-phone"></div>
       <label for="branch">فرع المسابقة</label>
-      <select id="branch">
-        <option value="">اختر الفرع</option>
-        <option>القرآن كاملاً</option>
-        <option>نصف القرآن</option>
-        <option>10 أجزاء</option>
-        <option>ربع القرآن</option>
-        <option>6 أجزاء</option>
-        <option>5 أجزاء</option>
-        <option>3 أجزاء</option>
-        <option>جزء عم</option>
-      </select>
-      <div class="fe" id="e-branch"></div>
-
+      <select id="branch"><option value="">اختر الفرع</option><option>القرآن كاملاً</option><option>نصف القرآن</option><option>10 أجزاء</option><option>ربع القرآن</option><option>6 أجزاء</option><option>5 أجزاء</option><option>3 أجزاء</option><option>جزء عم</option></select><div class="fe" id="e-branch"></div>
       <div class="c"><button type="submit" class="btn g" id="sub">تسجيل المتسابق</button></div>
       <div id="msg" role="alert"></div>
-    </form>
-  </section>
+    </form></section>
 </main>
 
-<section id="rec" aria-label="إيصال التسجيل">
-  <div class="paper">
-    <h2>مسابقة القرآن الكريم بصهرجت الكبرى</h2>
-    <div class="sub">إيصال تسجيل وتقييم متسابق</div>
-    <table class="info">
-      <tr><td>رقم التسجيل</td><td id="r-serial">—</td></tr>
-      <tr><td>الاسم</td><td id="r-name"></td></tr>
-      <tr><td>السن</td><td id="r-age"></td></tr>
-      <tr><td>رقم الهاتف</td><td id="r-phone"></td></tr>
-      <tr><td>الفرع</td><td id="r-branch"></td></tr>
-      <tr><td>تاريخ التسجيل</td><td id="r-date"></td></tr>
-    </table>
-    <div style="overflow-x:auto">
-    <table class="ev">
-      <thead><tr><th>بند التقييم</th><th>الدرجة العظمى</th><th>درجة المتسابق</th></tr></thead>
-      <tbody>
-        <tr><td>جودة الحفظ والضبط</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" inputmode="decimal" aria-label="جودة الحفظ والضبط"></td></tr>
-        <tr><td>أحكام التجويد والتلاوة</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" inputmode="decimal" aria-label="أحكام التجويد والتلاوة"></td></tr>
-        <tr><td>حسن الأداء والخشوع</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" inputmode="decimal" aria-label="حسن الأداء والخشوع"></td></tr>
-        <tr><td>سلامة النطق والمخارج</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" inputmode="decimal" aria-label="سلامة النطق والمخارج"></td></tr>
-      </tbody>
-      <tfoot><tr><td>المجموع الكلي</td><td>100</td><td id="tot">0</td></tr></tfoot>
-    </table>
-    </div>
-    <label for="notes" style="color:#0f5c3b">ملاحظات المقيم</label>
-    <textarea id="notes" placeholder="اكتب الملاحظات هنا"></textarea>
-    <div class="acts">
-      <button type="button" class="btn g" id="printBtn">طباعة الإيصال 🖨️</button>
-      <button type="button" class="btn" id="hideBtn">إخفاء الإيصال</button>
-    </div>
-  </div>
-</section>
-
+<section id="rec"><div class="paper">
+  <h2>مسابقة القرآن الكريم بصهرجت الكبرى</h2><div class="sub">إيصال تسجيل وتقييم متسابق</div>
+  <table class="info">
+    <tr><td>رقم التسجيل</td><td id="r-serial">—</td></tr><tr><td>الاسم</td><td id="r-name"></td></tr>
+    <tr><td>السن</td><td id="r-age"></td></tr><tr><td>رقم الهاتف</td><td id="r-phone"></td></tr>
+    <tr><td>الفرع</td><td id="r-branch"></td></tr><tr><td>تاريخ التسجيل</td><td id="r-date"></td></tr></table>
+  <div style="overflow-x:auto"><table class="ev">
+    <thead><tr><th>بند التقييم</th><th>الدرجة العظمى</th><th>درجة المتسابق</th></tr></thead>
+    <tbody>
+    <tr><td>جودة الحفظ والضبط</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" aria-label="جودة الحفظ والضبط"></td></tr>
+    <tr><td>أحكام التجويد والتلاوة</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" aria-label="أحكام التجويد والتلاوة"></td></tr>
+    <tr><td>حسن الأداء والخشوع</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" aria-label="حسن الأداء والخشوع"></td></tr>
+    <tr><td>سلامة النطق والمخارج</td><td>25</td><td><input class="sc" type="number" min="0" max="25" step="0.5" aria-label="سلامة النطق والمخارج"></td></tr></tbody>
+    <tfoot><tr><td>المجموع الكلي</td><td>100</td><td id="tot">0 / 100</td></tr></tfoot></table></div>
+  <label for="notes" style="color:#0b6b4a">ملاحظات المقيم</label><textarea id="notes"></textarea>
+  <div class="acts"><button type="button" class="btn g" id="printBtn">طباعة الإيصال 🖨️</button><button type="button" class="btn" id="hideBtn">إخفاء الإيصال</button></div>
+</div></section>
 <footer>تقبّل الله منا ومنكم صالح الأعمال</footer>
 
 <script>
 (function(){
 'use strict';
-var API_URL='https://script.google.com/macros/s/AKfycbwKm7_shRUcX6A0QiwFHdPlF3oX9FVXO6CtKV7NyAaIDKRe6eSWy-ulJixWv9s710c/exec';
-var SHEET_ID='1gR8vY2V7z6wxdzmioTaHzRJd59RRNa8tuAoXCLnZJFE';
-var SHEET_NAME='الورقة 1';
-var STORE='qs_names_v1';
+/* ضع رابط Apps Script (/exec) هنا بين علامتي التنصيص */
+var API_URL='https://script.google.com/macros/s/AKfycbx49Tjb18Q26d4VQ7lIR0_MrA_5DrK9RNiIQmTRk72SEM7GAQiY7qUKLTEwgwAKxQ3Z/exec';
+var STORE='qs_names_v2';
 function $(s){return document.querySelector(s);}
 function rnd(a,b){return a+Math.random()*(b-a);}
+function sprite(r){var s=document.createElement('canvas');s.width=s.height=r*2+6;var g=s.getContext('2d');g.fillStyle='#ffe08a';g.beginPath();g.arc(r+3,r+3,r,0,7);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(r+3+r*.42,r+3-r*.12,r*.85,0,7);g.fill();return s;}
 
-/* ---------- crescent sprite ---------- */
-function sprite(r){
-  var s=document.createElement('canvas');s.width=s.height=r*2+6;
-  var g=s.getContext('2d');
-  g.fillStyle='#f5d77a';g.beginPath();g.arc(r+3,r+3,r,0,7);g.fill();
-  g.globalCompositeOperation='destination-out';
-  g.beginPath();g.arc(r+3+r*.42,r+3-r*.12,r*.85,0,7);g.fill();
-  return s;
+/* ========== موسيقى رمضانية مولَّدة (مقام حجاز + إيقاع دربكة) ========== */
+var AC=null,master,dly,nb,playing=false,muted=false,nextT=0,bar=0;
+var SC=[0,1,4,5,7,8,10,12,13,16];
+var PH=[[4,-1,5,4,2,-1,1,0,1,-1,2,4,5,-1,4,-1],[7,-1,6,5,4,-1,5,4,2,1,2,-1,1,0,-1,-1],[9,8,7,-1,6,5,4,-1,5,4,2,1,2,-1,0,-1]];
+var DR='D.TTD.T.D.TTD.TT';
+function audio(){
+  if(AC)return AC;var A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+  AC=new A();master=AC.createGain();master.gain.value=muted?0:.55;
+  dly=AC.createDelay(1);dly.delayTime.value=.36;var fb=AC.createGain();fb.gain.value=.4,wet=AC.createGain();wet.gain.value=.45;
+  var wet=AC.createGain();wet.gain.value=.45;dly.connect(fb);fb.connect(dly);dly.connect(wet);wet.connect(master);master.connect(AC.destination);
+  nb=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);var d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  return AC;
 }
-
-/* ---------- page background ---------- */
-(function(){
-  var c=$('#bg'),x=c.getContext('2d'),W=0,H=0,stars=[],moons=[],sp=sprite(30);
-  function rs(){
-    var d=window.devicePixelRatio||1;W=window.innerWidth;H=window.innerHeight;
-    c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+function tone(f,t,d,type,v,send){
+  var o=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter();
+  o.type=type;o.frequency.value=f;l.type='lowpass';l.frequency.setValueAtTime(3000,t);l.frequency.exponentialRampToValueAtTime(450,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(l);l.connect(g);g.connect(master);if(send)g.connect(dly);o.start(t);o.stop(t+d+.05);
+}
+function hit(t,low){
+  var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=nb;
+  f.type=low?'lowpass':'highpass';f.frequency.value=low?260:3500;
+  g.gain.setValueAtTime(low?.9:.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+(low?.22:.08));
+  s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.3);
+  if(low){var o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(55,t+.2);og.gain.setValueAtTime(.8,t);og.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(og);og.connect(master);o.start(t);o.stop(t+.3);}
+}
+var E=.34;
+function sched(){
+  if(!playing||!AC)return;
+  while(nextT<AC.currentTime+.6){
+    var ph=PH[bar%3],t=nextT;
+    tone(73.4,t,16*E,'triangle',.22,false);tone(110,t,16*E,'sine',.12,false);
+    for(var i=0;i<16;i++){
+      var tt=t+i*E,c=DR[i];if(c==='D')hit(tt,true);else if(c==='T')hit(tt,false);
+      var n=ph[i];if(n>=0){var fr=293.66*Math.pow(2,SC[n]/12);tone(fr,tt,.9,'sawtooth',.16,true);tone(fr*2,tt,.4,'triangle',.05,true);}
+    }
+    nextT+=16*E;bar++;
   }
-  rs();window.addEventListener('resize',rs);
-  for(var i=0;i<130;i++)stars.push({x:Math.random(),y:Math.random(),r:rnd(.4,1.6),p:rnd(0,6),s:rnd(.8,2.4)});
-  for(i=0;i<7;i++)moons.push({x:Math.random(),y:Math.random(),s:rnd(.25,.6),p:rnd(0,6),v:rnd(.15,.4)});
-  function loop(t){
-    t/=1000;x.clearRect(0,0,W,H);
-    stars.forEach(function(s){
-      x.globalAlpha=.35+.65*Math.abs(Math.sin(t*s.s+s.p));
-      x.fillStyle='#fff7d6';x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill();
-    });
-    moons.forEach(function(m){
-      var px=m.x*W+Math.sin(t*m.v+m.p)*20,py=m.y*H+Math.cos(t*m.v+m.p)*14,sz=sp.width*m.s;
-      x.globalAlpha=.28+.2*Math.sin(t+m.p);
-      x.save();x.translate(px,py);x.rotate(Math.sin(t*m.v+m.p)*.5);
-      x.drawImage(sp,-sz/2,-sz/2,sz,sz);x.restore();
-    });
+}
+var mus=null;
+function startMusic(){
+  audio();if(AC&&AC.state==='suspended')AC.resume();
+  if(!mus){mus=new Audio('music.mp3');mus.loop=true;mus.preload='auto';mus.volume=.8;mus.muted=muted;}
+  if(mus.paused){var p=mus.play();if(p&&p.catch)p.catch(function(){});}
+}
+function boom(big){
+  if(!AC||muted)return;var t=AC.currentTime,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  s.buffer=nb;s.loop=true;f.type='lowpass';f.frequency.setValueAtTime(big?900:500,t);f.frequency.exponentialRampToValueAtTime(60,t+1.2);
+  g.gain.setValueAtTime(1.6,t);g.gain.exponentialRampToValueAtTime(.0001,t+(big?1.4:.9));s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);s.stop(t+1.5);
+  var o=AC.createOscillator(),og=AC.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(30,t+.5);og.gain.setValueAtTime(1.4,t);og.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(og);og.connect(AC.destination);o.start(t);o.stop(t+.7);
+}
+['pointerdown','touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,function(){startMusic();},{passive:true});});
+try{startMusic();}catch(e){}
+$('#snd').addEventListener('click',function(e){e.stopPropagation();startMusic();muted=!muted;if(master)master.gain.value=muted?0:.55;if(mus)mus.muted=muted;this.textContent=muted?'🔇':'🔊';});
+
+/* ========== خلفية: نجوم + أهلّة + شهب ========== */
+(function(){
+  var c=$('#bg'),x=c.getContext('2d'),W=0,H=0,st=[],mo=[],sp=sprite(30),sh=null;
+  function rs(){var d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);}
+  rs();addEventListener('resize',rs);
+  for(var i=0;i<150;i++)st.push({x:Math.random(),y:Math.random(),r:rnd(.4,1.8),p:rnd(0,6),s:rnd(.8,2.6)});
+  for(i=0;i<6;i++)mo.push({x:Math.random(),y:Math.random(),s:rnd(.3,.7),p:rnd(0,6),v:rnd(.15,.4)});
+  function loop(ms){
+    var t=ms/1000;x.clearRect(0,0,W,H);
+    st.forEach(function(s){x.globalAlpha=.3+.7*Math.abs(Math.sin(t*s.s+s.p));x.fillStyle='#fff6d0';x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill();});
+    mo.forEach(function(m){var z=sp.width*m.s;x.globalAlpha=.3+.2*Math.sin(t+m.p);x.save();x.translate(m.x*W+Math.sin(t*m.v+m.p)*22,m.y*H+Math.cos(t*m.v+m.p)*16);x.rotate(Math.sin(t*m.v+m.p)*.5);x.drawImage(sp,-z/2,-z/2,z,z);x.restore();});
+    if(!sh&&Math.random()<.006)sh={x:rnd(.3,1)*W,y:rnd(0,.4)*H,l:1};
+    if(sh){x.globalAlpha=sh.l;x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(sh.x,sh.y);x.lineTo(sh.x+90,sh.y-45);x.stroke();sh.x-=9;sh.y+=4.5;sh.l-=.02;if(sh.l<=0)sh=null;}
     x.globalAlpha=1;requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 })();
 
-/* ---------- sound ---------- */
-var AC=null;
-function boom(big){
-  try{
-    var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
-    if(!AC)AC=new A();if(AC.state==='suspended')AC.resume();
-    var n=AC.sampleRate*(big?1.1:.6),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);
-    for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
-    var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
-    f.type='lowpass';f.frequency.value=big?500:320;g.gain.value=big?.9:.7;
-    s.buffer=b;s.connect(f);f.connect(g);g.connect(AC.destination);s.start();
-  }catch(e){}
-}
-
-/* ---------- cannon scene ---------- */
+/* ========== عداد رمضان ========== */
 (function(){
-  var c=$('#scene'),x=c.getContext('2d'),btn=$('#fireBtn'),W=300,H=240;
-  var state='idle',t0=0,tb=0,shell=null,parts=[],ring=null,flashE=0,flashM=0,shake=0,recoil=0,last=0;
+  var T=new Date(2027,1,8,0,0,0).getTime();
+  function tick(){
+    var d=T-Date.now();
+    if(d<=0){$('#cdt').textContent='رمضان مبارك 🌙';['d','h','m','s'].forEach(function(k){$('#'+k).textContent='0';});return;}
+    $('#d').textContent=Math.floor(d/864e5);$('#h').textContent=Math.floor(d/36e5)%24;$('#m').textContent=Math.floor(d/6e4)%60;$('#s').textContent=Math.floor(d/1e3)%60;
+  }
+  tick();setInterval(tick,1000);
+})();
+
+/* ========== مدفع رمضان ========== */
+(function(){
+  var c=$('#scene'),x=c.getContext('2d'),btn=$('#fireBtn'),W=300,H=240,DPR=1;
+  var state='idle',t0=0,tb=0,shell=null,parts=[],ring=null,fE=0,fM=0,shake=0,rec=0,last=performance.now();
   var stars=[],moon=sprite(16),cols=['#ffd54a','#ff7043','#4cd964','#ffffff','#ff4081','#40c4ff','#b388ff'];
-  for(var i=0;i<60;i++)stars.push({x:Math.random(),y:Math.random()*.75,r:rnd(.4,1.5),p:rnd(0,6)});
-  function rs(){
-    var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;
-    W=r.width||300;H=r.height||240;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-  }
-  rs();window.addEventListener('resize',rs);
-  function geo(){
-    var L=Math.min(W*.34,150),gy=H*.9,r=L*.26;
-    return {L:L,gy:gy,r:r,px:W*.27,py:gy-r*1.05-L*.06,a:-.42};
-  }
-  function fuseQ(g,p){ /* local coords quadratic bezier */
-    var L=g.L,p0=[-.36*L,-.14*L],p1=[-.42*L,-.34*L],p2=[-.6*L,-.3*L],q=1-p;
-    return [q*q*p0[0]+2*q*p*p1[0]+p*p*p2[0],q*q*p0[1]+2*q*p*p1[1]+p*p*p2[1]];
-  }
-  function toWorld(g,l){var co=Math.cos(g.a),si=Math.sin(g.a);return [g.px+l[0]*co-l[1]*si,g.py+l[0]*si+l[1]*co];}
-  function add(px,py,vx,vy,life,col,r,grav){parts.push({x:px,y:py,vx:vx,vy:vy,l:life,m:life,c:col,r:r,g:grav});}
-  function start(){
-    if(state!=='idle')return;
-    state='fuse';t0=performance.now();btn.disabled=true;btn.textContent='الفتيل مشتعل… 🔥';
-  }
-  function launch(g){
-    var co=Math.cos(g.a),si=Math.sin(g.a),mx=g.px+co*.62*g.L,my=g.py+si*.62*g.L;
-    shell={x:mx,y:my,vx:W*.38,vy:-H*.75,t:0};state='fired';
-    flashM=1;shake=7;recoil=.12*g.L;boom(false);btn.textContent='انطلقت القذيفة…';
-    for(var i=0;i<26;i++)add(mx,my,rnd(40,200),rnd(-90,30),rnd(.5,1.1),'#c9c9c9',rnd(3,8),-20);
-    for(i=0;i<20;i++)add(mx,my,rnd(60,260),rnd(-120,40),rnd(.2,.5),'#ffb938',rnd(1.5,3),60);
-  }
-  function explode(){
-    var n=170,k=W/600+.4;
-    for(var i=0;i<n;i++){
-      var a=Math.random()*6.283,v=rnd(40,280)*k;
-      add(shell.x,shell.y,Math.cos(a)*v,Math.sin(a)*v,rnd(.9,2),cols[i%cols.length],rnd(1.5,3.6),130);
-    }
-    ring={x:shell.x,y:shell.y,r:4,max:W*.22,a:1};
-    flashE=1;shake=12;boom(true);shell=null;state='boom';tb=performance.now();
-    btn.textContent='الله أكبر! 🎆';
-  }
-  function frame(now){
-    var dt=Math.min((now-last)/1000,.05);last=now;
-    var g=geo(),co=Math.cos(g.a),si=Math.sin(g.a),t=now/1000;
-    x.save();x.clearRect(0,0,W,H);
-    var gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#030c09');gr.addColorStop(1,'#0e3023');
-    x.fillStyle=gr;x.fillRect(0,0,W,H);
-    stars.forEach(function(s){
-      x.globalAlpha=.3+.7*Math.abs(Math.sin(t*1.5+s.p));x.fillStyle='#fff7d6';
-      x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,7);x.fill();
-    });
-    x.globalAlpha=.9;
-    [[.12,.2,1],[.78,.16,.7],[.55,.38,.45]].forEach(function(m,i){
-      var sz=moon.width*m[2],bob=Math.sin(t*.8+i*2)*5;
-      x.drawImage(moon,m[0]*W-sz/2,m[1]*H-sz/2+bob,sz,sz);
-    });
-    x.globalAlpha=1;
-    if(shake>0){x.translate(rnd(-shake,shake),rnd(-shake,shake));shake=Math.max(0,shake-dt*40);}
-    /* ground */
-    x.fillStyle='#0a1f16';x.fillRect(0,g.gy,W,H-g.gy);
-    x.fillStyle='#e2b94a';x.fillRect(0,g.gy,W,2);
-    /* state logic */
-    var prog=0;
-    if(state==='fuse'){
-      prog=Math.min((now-t0)/1800,1);
-      var tip=toWorld(g,fuseQ(g,1-prog));
-      for(var i=0;i<2;i++)add(tip[0],tip[1],rnd(-50,50),rnd(-90,-10),rnd(.25,.6),Math.random()<.5?'#ffd54a':'#ff7043',rnd(1,2.4),160);
-      if(prog>=1)launch(g);
-    }
-    if(state==='fired'&&shell){
-      shell.t+=dt;shell.vy+=H*1.2*dt;shell.x+=shell.vx*dt;shell.y+=shell.vy*dt;
-      add(shell.x,shell.y,rnd(-20,20),rnd(-20,20),rnd(.3,.6),'#ff9d1c',rnd(1.5,3),0);
-      if(shell.t>.9)explode();
-    }
-    if(state==='boom'&&now-tb>2600){state='idle';btn.disabled=false;btn.textContent='ضرب المدفع 💥';}
-    if(recoil>0)recoil=Math.max(0,recoil-g.L*.25*dt);
-    /* carriage + cannon */
-    x.save();x.translate(-recoil*co,-recoil*si);
-    x.fillStyle='#5b3a1a';x.strokeStyle='#e2b94a';x.lineWidth=2;
-    x.beginPath();x.rect(g.px-.4*g.L,g.py+.03*g.L,.8*g.L,.14*g.L);x.fill();x.stroke();
-    x.save();x.translate(g.px,g.py);x.rotate(g.a);
-    var L=g.L,bg=x.createLinearGradient(0,-.14*L,0,.14*L);
-    bg.addColorStop(0,'#5a5a5a');bg.addColorStop(.5,'#2a2a2a');bg.addColorStop(1,'#0e0e0e');
-    x.fillStyle=bg;x.beginPath();
-    x.moveTo(-.4*L,-.14*L);x.lineTo(.62*L,-.105*L);x.lineTo(.62*L,.105*L);x.lineTo(-.4*L,.14*L);x.closePath();x.fill();
-    x.fillStyle='#e2b94a';
-    [[-.1,.133],[.3,.12],[.58,.108]].forEach(function(r){x.fillRect(r[0]*L,-r[1]*L,.045*L,2*r[1]*L);});
-    x.beginPath();x.arc(-.44*L,0,.075*L,0,7);x.fill();
-    /* fuse */
-    if(state!=='boom'&&state!=='fired'){
-      var pf=state==='fuse'?1-prog:1;
-      x.strokeStyle='#d9c79a';x.lineWidth=Math.max(2,L*.022);x.lineCap='round';
-      x.beginPath();var q=fuseQ(g,0);x.moveTo(q[0],q[1]);
-      for(var k=1;k<=14;k++){q=fuseQ(g,pf*k/14);x.lineTo(q[0],q[1]);}
-      x.stroke();
-      if(state==='fuse'){
-        q=fuseQ(g,pf);var sg=x.createRadialGradient(q[0],q[1],0,q[0],q[1],L*.09);
-        sg.addColorStop(0,'#fff');sg.addColorStop(.4,'#ffd54a');sg.addColorStop(1,'rgba(255,100,0,0)');
-        x.fillStyle=sg;x.beginPath();x.arc(q[0],q[1],L*.09,0,7);x.fill();
-      }
-    }
-    x.restore();x.restore();
-    /* wheel */
-    var wy=g.gy-g.r;
-    x.fillStyle='#3a2410';x.strokeStyle='#e2b94a';x.lineWidth=3;
-    x.beginPath();x.arc(g.px,wy,g.r,0,7);x.fill();x.stroke();
-    x.lineWidth=2;
-    for(i=0;i<8;i++){var aa=i*.7854+t*0;x.beginPath();x.moveTo(g.px,wy);x.lineTo(g.px+Math.cos(aa)*g.r,wy+Math.sin(aa)*g.r);x.stroke();}
-    x.fillStyle='#e2b94a';x.beginPath();x.arc(g.px,wy,g.r*.2,0,7);x.fill();
-    /* shell */
-    if(shell){
-      x.fillStyle='#111';x.strokeStyle='#ffb938';x.lineWidth=2;
-      x.beginPath();x.arc(shell.x,shell.y,Math.max(4,g.L*.05),0,7);x.fill();x.stroke();
-    }
-    /* particles */
-    x.globalCompositeOperation='lighter';
-    for(i=parts.length-1;i>=0;i--){
-      var p=parts[i];p.l-=dt;if(p.l<=0){parts.splice(i,1);continue;}
-      p.vy+=p.g*dt;p.vx*=.992;p.x+=p.vx*dt;p.y+=p.vy*dt;
-      x.globalAlpha=Math.max(0,p.l/p.m);x.fillStyle=p.c;
-      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
-    }
-    if(ring){
-      ring.r+=(ring.max-ring.r)*Math.min(1,dt*5)+dt*20;ring.a-=dt*1.2;
-      if(ring.
+  for(var i=0;i<60;i++)stars.push({x:Math.random(),y:Math.random()*.7,r:rnd(.4,1.5),p:rnd(0,6
