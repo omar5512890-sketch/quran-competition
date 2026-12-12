@@ -7,7 +7,7 @@ st.textContent=
 '.lights .c1{background:#1e88e5;color:#1e88e5}.lights .c2{background:#e53935;color:#e53935;animation-delay:.3s}'+
 '.lights .c3{background:#1fb86e;color:#1fb86e;animation-delay:.6s}.lights .c4{background:#ffd600;color:#ffd600;animation-delay:.9s}'+
 '@keyframes lt{0%,100%{opacity:.25;box-shadow:none}50%{opacity:1;box-shadow:0 0 10px 3px currentColor}}'+
-'.dl{text-align:center;font-weight:900;font-size:clamp(20px,5.6vw,30px);margin:0 0 10px;background:linear-gradient(#fff3bd,#f4c542 55%,#c58a14);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}'+
+'.dl{text-align:center;font-weight:900;font-size:clamp(14px,3.8vw,19px);margin:-4px 0 12px;background:linear-gradient(#fff3bd,#f4c542 55%,#c58a14);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}'+
 '#flash{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 40%,#fff,#ffd54a 45%,transparent 75%)}'+
 '#flash.on{animation:fx .7s ease-out}@keyframes fx{0%{opacity:.95}100%{opacity:0}}'+
 '#scene.shk{animation:shk .6s}@keyframes shk{10%,50%,90%{transform:translate(-6px,3px)}30%,70%{transform:translate(6px,-3px)}}';
@@ -23,9 +23,9 @@ if(b){
   L.innerHTML=h;b.parentNode.insertBefore(L,b.nextSibling);
 }
 
-/* سطر فوق التسجيل */
+/* سطر تحت عنوان التسجيل */
 var fm=document.getElementById('form'),rg=fm&&fm.closest('section');
-if(rg){var dl=document.createElement('div');dl.className='dl';dl.textContent='ينتهي التسجيل يوم 25 شعبان';rg.insertBefore(dl,rg.firstElementChild);}
+if(rg){var dl=document.createElement('div');dl.className='dl';dl.textContent='ينتهي التسجيل يوم 25 شعبان';var hh=rg.querySelector('h2');hh.parentNode.insertBefore(dl,hh.nextSibling);}
 
 /* وميض واهتزاز للمشهد */
 var fl=document.createElement('div');fl.id='flash';document.body.appendChild(fl);
@@ -34,14 +34,9 @@ function show(){
   var sc=document.getElementById('scene');if(sc){sc.classList.remove('shk');void sc.offsetWidth;sc.classList.add('shk');}
 }
 
-/* صوت مدفع أقوى مع فرقعات */
+/* صوت مدفع أقوى */
 var cmp=null;
 function C(){if(!cmp){cmp=AC.createDynamicsCompressor();cmp.threshold.value=-18;cmp.ratio.value=8;cmp.connect(AC.destination);}return cmp;}
-function crack(t){
-  var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
-  s.buffer=nb;f.type='highpass';f.frequency.value=1800;g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
-  s.connect(f);f.connect(g);g.connect(C());s.start(t,Math.random()*.5);s.stop(t+.1);
-}
 window.boom=function(big){
   if(big)show();
   try{audio();}catch(e){}
@@ -54,6 +49,5 @@ window.boom=function(big){
   o.frequency.setValueAtTime(big?140:110,t);o.frequency.exponentialRampToValueAtTime(28,t+.7);
   og.gain.setValueAtTime(big?3.5:2.2,t);og.gain.exponentialRampToValueAtTime(.0001,t+.9);
   o.connect(og);og.connect(C());o.start(t);o.stop(t+1);
-  if(big)for(var i=0;i<26;i++)crack(t+.25+i*.07+Math.random()*.05);
 };
 })();
